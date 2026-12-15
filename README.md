@@ -8,27 +8,27 @@ This is the current-affairs companion to my main study desk at <https://chinmaya
 
 ## What is live
 
-**5,866 entries**, January–December 2026, across seven of the eight pages.
+**5,958 entries**, January–December 2026, across all eight pages.
 
 | Page | Entries | Period | Source |
 | --- | --- | --- | --- |
 | **TH Science** | 112 | Jan–Dec 2026, 57 undated | The Hindu |
 | **TH Explained** | 89 | May–November 2026 | The Hindu |
 | **IE Explained** | 102 | May–November 2026 | The Indian Express |
-| **IE Essentials** | — | not yet compiled | The Indian Express |
+| **IE Essentials** | 92 | May–November 2026 | The Indian Express |
 | **PIB Backgrounders** | 300 | June–November 2026 | Press Information Bureau |
 | **Vajiram CA** | 183 | June–November 2026 | Vajiram & Ravi |
 | **Insights CA** | 443 | June–November 2026 | INSIGHTS IAS |
 | **Key Words List** | 4,637 | May–October 2026 | Consolidated topic index |
 
-The one page still without material — IE Essentials — keeps its place in the set and says so plainly on the page, rather than shipping an empty shell that looks broken.
+IE Essentials was the last page to go live. It holds the May–November 2026 UPSC Essentials issues — 92 pieces, every cover story, Express Edge, UPSC Focus and anniversary item — indexed by issue month with its subject, section, byline and page number.
 
 ## What each page holds
 
 - **TH Science** — The Hindu's science pages — Science Features, Snapshots, the Science Quiz, Science Policy and Speaking of Science — across nine themes from astronomy and particle physics to medicine and science ethics, with each piece's core kept.
 - **TH Explained** — The Hindu's explainers and context pieces: the event, the background, the debate and the way it can be asked. This page also carries a **Recurring themes** block — the seven threads that surface across the months (AI disruption, Census 2027, West Asia, China, exam reforms, climate and energy, judicial propriety) with the articles that carried them.
 - **IE Explained** — The Indian Express Explained section, date-wise, with each piece's core takeaways kept and approximate dates marked.
-- **IE Essentials** — The Indian Express UPSC Essentials feed — daily notes, Knowledge Nuggets, weekly pointers and Mains answer practice.
+- **IE Essentials** — The Indian Express UPSC Essentials issues of May–November 2026, month by month: the cover story, the Express Edge pieces, the UPSC Focus notes and the two 3rd-anniversary interviews, each with its subject, byline, page number and the Indian Express page where it was verified.
 - **PIB Backgrounders** — Press Information Bureau Backgrounders, one row each, filterable by content type (backgrounder note, factsheet, feature, FAQ).
 - **Vajiram CA** — Vajiram & Ravi's daily Mains current-affairs pages, one row per day, opening the source page for that date.
 - **Insights CA** — Both INSIGHTS IAS feeds in one list: the daily current-affairs page and the day's editorials. The two arrived as separate workbooks and are merged here, de-duplicated by URL, with a filter to read one kind or the other.

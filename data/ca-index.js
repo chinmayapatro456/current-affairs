@@ -41,9 +41,17 @@ window.CA_INDEX = {
     ]
   },
   "ie-essentials": {
-    "count": 0,
-    "latest": "",
-    "months": []
+    "count": 92,
+    "latest": "2026-10-29",
+    "months": [
+      "2026-05",
+      "2026-06",
+      "2026-07",
+      "2026-08",
+      "2026-09",
+      "2026-10",
+      "2026-11"
+    ]
   },
   "pib-backgrounders": {
     "count": 300,
