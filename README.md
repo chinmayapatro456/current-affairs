@@ -44,11 +44,19 @@ Every entry is a link to `https://www.google.com/search?q=<topic>`. The page car
 
 Because 5,251 rows is far too many to paint at once, the renderer draws 120 at a time behind a **Show more** button, and the list switches to a dense one-line layout. Both behaviours come from `ca.js` and apply to any page whose list is long.
 
-### A note on the TH Science page
+### A note on the article links
 
-The source index links to The Hindu's own site search for most of its rows rather than to the article itself: 106 of the 112 carry a search URL, and only six are verified direct article links. Those six open the article; the rest are tagged **site search** and open a search that puts the piece at the top. Nothing was rewritten to look like a direct link.
+The three publisher pages — TH Science, TH Explained and IE Explained — originally pointed at the wrong place: The Hindu's site search, The Hindu's front page, and The Indian Express's Explained section page. Every one of the 303 articles was then looked up against its publisher, and the links that could be confirmed were replaced with the article itself:
 
-Fifty-seven rows carry no month in the source, so they sit at the end of the page under "Undated" rather than being given a guessed date.
+| Page | Entries | Now open the article | Still a fallback |
+| --- | --- | --- | --- |
+| TH Science | 112 | 68 | 44 site search |
+| TH Explained | 89 | 72 | 17 front page |
+| IE Explained | 102 | 88 | 14 section page |
+
+A replacement link is only accepted when three things hold: the host is the publisher's own, the path is an article page rather than a search or section page, and the headline's own words appear in the URL — or, failing that, the publication date shown in the search result agrees with the month already recorded. Nothing was constructed by guessing a URL pattern; a link that could not be confirmed keeps its old destination and says so on the page.
+
+Dates came from the same search results, and were used only to fill rows that had no date at all — 26 of TH Science's 57 undated rows now carry the real publication date. Nothing that already had a date was overwritten.
 
 ### A note on the Insights page
 
