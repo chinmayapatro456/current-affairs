@@ -476,6 +476,19 @@
     flex-shrink: 0;
   }
 
+  /* the word does not fit beside a truncated brand on a phone, so the arrow
+     carries the control and the aria-label carries the meaning */
+  .site-nav .nav-home {
+    width: 40px;
+    min-height: 40px;
+    padding: 0;
+    flex-shrink: 0;
+  }
+
+  .site-nav .nav-home-label {
+    display: none;
+  }
+
   /* filters own the full width instead of three ragged boxes */
   .ca-filterbar .container.filterbar-row {
     display: grid;
@@ -525,5 +538,20 @@
 
   .ca-more {
     margin-bottom: var(--space-8);
+  }
+}
+
+/* Between the link strip's breakpoint (1240 px) and the width where the strip,
+   the door and the two utility buttons fit together again, the door gives up
+   its word: the strip was measured for the full width and cannot lose a
+   hundred pixels to a label. */
+@media (min-width: 1240px) and (max-width: 1439px) {
+  .site-nav .nav-home {
+    width: 40px;
+    padding: 0;
+  }
+
+  .site-nav .nav-home-label {
+    display: none;
   }
 }
