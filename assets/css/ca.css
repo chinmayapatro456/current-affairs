@@ -542,10 +542,11 @@
 }
 
 /* Between the link strip's breakpoint (1240 px) and the width where the strip,
-   the door and the two utility buttons fit together again, the door gives up
+   the door and the three utility buttons fit together again, the door gives up
    its word: the strip was measured for the full width and cannot lose a
-   hundred pixels to a label. */
-@media (min-width: 1240px) and (max-width: 1439px) {
+   hundred pixels to a label. The search button took another forty, so the
+   strip's own links close up slightly in the same band. */
+@media (min-width: 1240px) and (max-width: 1519px) {
   .site-nav .nav-home {
     width: 40px;
     padding: 0;
@@ -553,5 +554,310 @@
 
   .site-nav .nav-home-label {
     display: none;
+  }
+
+  .site-nav .nav-link {
+    padding-inline: 0.62rem;
+  }
+}
+
+/* ==========================================================================
+   Site-wide search — the header button and the palette it opens.
+   The button sits with the theme switch in .nav-actions and is injected by
+   assets/js/search.js, so every page gets the same control from one file.
+   ========================================================================== */
+.nav-search {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-card);
+  color: var(--ink-secondary);
+  line-height: 1;
+  transition: background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.nav-search svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.nav-search:hover {
+  background: var(--accent-soft);
+  border-color: var(--border-warm);
+  color: var(--accent-ink);
+}
+
+.nav-search:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Icon only, like the theme switch beside it: the header's link strip needs
+   the width at every size above the drawer breakpoint. */
+@media (max-width: 767px) {
+  .nav-search {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* Four controls now share the phone header, so the brand name ellipsizes
+     instead of running under the buttons next to it. */
+  .site-nav .nav-brand {
+    overflow: hidden;
+  }
+
+  .site-nav .nav-brand > span:nth-child(2) {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* --- The palette ---------------------------------------------------------- */
+body.site-search-open {
+  overflow: hidden;
+}
+
+.site-search {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: none;
+}
+
+.site-search.is-open {
+  display: block;
+}
+
+.site-search-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--backdrop);
+  backdrop-filter: blur(2px);
+}
+
+.site-search-panel {
+  position: relative;
+  width: min(44rem, calc(100% - 2rem));
+  margin: 8vh auto 0;
+  max-height: min(34rem, 80vh);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-lg);
+}
+
+.site-search-field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.site-search-field > svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  color: var(--ink-muted);
+}
+
+.site-search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.site-search-input,
+.site-search-input:focus,
+.site-search-input:focus-visible {
+  outline: none;
+  box-shadow: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* The field row carries the focus ring, so the text sits on a clean line. */
+.site-search-field:focus-within {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.site-search-input::-webkit-search-cancel-button,
+.site-search-input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  display: none;
+}
+
+.site-search-input::placeholder {
+  color: var(--ink-muted);
+}
+
+.site-search-close {
+  flex: none;
+  padding: 0.2rem 0.45rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  background: var(--bg-subtle);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs, 0.7rem);
+  line-height: 1.6;
+  cursor: pointer;
+}
+
+.site-search-close:hover {
+  color: var(--ink-primary);
+  border-color: var(--border-strong);
+}
+
+.site-search-status {
+  max-width: none;
+  margin: 0;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.01em;
+}
+
+.site-search-results {
+  flex: 1 1 auto;
+  margin: 0;
+  padding: 0.35rem 0;
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.sr-item {
+  margin: 0;
+}
+
+.sr-link {
+  display: block;
+  padding: 0.6rem 1rem;
+  color: inherit;
+  text-decoration: none;
+  border-left: 2px solid transparent;
+}
+
+.sr-item.is-active .sr-link,
+.sr-link:hover {
+  background: var(--bg-sand);
+  border-left-color: var(--accent);
+}
+
+.sr-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.2rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs, 0.7rem);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.sr-source {
+  color: var(--accent-ink);
+  font-weight: 500;
+}
+
+.sr-subject {
+  color: var(--ink-secondary);
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+}
+
+.sr-title {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  line-height: 1.35;
+  color: var(--ink-primary);
+}
+
+.sr-snippet {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.sr-link mark {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  border-radius: 3px;
+  padding: 0 0.1em;
+}
+
+.sr-more {
+  padding: 0.7rem 1rem 0.9rem;
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+}
+
+.site-search-foot {
+  max-width: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0.55rem 1rem;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-sand);
+  color: var(--ink-muted);
+  font-size: var(--text-2xs, 0.7rem);
+}
+
+.site-search-foot kbd {
+  display: inline-block;
+  min-width: 1.2em;
+  margin-right: 0.15rem;
+  padding: 0.05em 0.3em;
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  background: var(--bg-card);
+  font-family: var(--font-mono);
+  font-size: 0.95em;
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+  .site-search-panel {
+    width: calc(100% - 1rem);
+    margin-top: 0.5rem;
+    max-height: calc(100vh - 1rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-search *,
+  .nav-search {
+    transition: none !important;
   }
 }
