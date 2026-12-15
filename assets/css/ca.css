@@ -369,3 +369,27 @@
     justify-content: flex-start;
   }
 }
+
+/* --------------------------------------------------------------- nav labels
+   The desk's nav labels are short enough to sit on one line; these are not,
+   so "TH Science" and "Key Words" wrap. Centre every label in its own box,
+   horizontally and vertically, so a two-line item lines up with a one-line
+   neighbour instead of hanging from the top edge. */
+.site-nav .nav-links {
+  align-items: center;
+}
+
+.site-nav .nav-links > li {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.site-nav .nav-link {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.25;
+  min-height: 40px;
+  height: auto;
+}
