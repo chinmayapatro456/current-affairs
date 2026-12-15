@@ -26,6 +26,9 @@
   }
 
   function urlFor(r) {
+    if (r.q) {
+      return 'https://www.google.com/search?q=' + encodeURIComponent(r.q);
+    }
     if (LINK_MODE === 'google') {
       return 'https://www.google.com/search?q=' + encodeURIComponent(r.title);
     }

@@ -56,6 +56,37 @@ Every entry is a link to `https://www.google.com/search?q=<topic>`. The page car
 
 ### A note on the article links
 
+The three publisher pages — TH Science, TH Explained and IE Explained — do not hold article URLs of their own. Every entry opens a **Google search that pairs the headline with the publication**:
+
+```
+https://www.google.com/search?q=Sardar Patel and the many facets The Hindu
+https://www.google.com/search?q=US Tariffs on Russian Oil Purchases The Indian Express
+```
+
+The publication name is part of the query, so the search box shows it and the article surfaces on thehindu.com or indianexpress.com at the top of the results. The publisher keeps the piece; this site only points at it, which also means paywalled articles are reachable without the site pretending to host them.
+
+Each entry carries its own `q` field, and `ca.js` builds the URL from it. The link reads **Google ↗** rather than Source, so there is no mistaking where it goes.
+
+### A note on the Key Words page
+
+The index arrived twice — as a consolidated document and as its PDF rendering — with identical per-subject counts, so merging them gave the same 5,281 topics. A deduplicated pass then removed 582 near-duplicates and logged each removal: "Padma Awards" and "Padma Awards 2026" collapsing into one entry, "Ayurveda Day" into "11th Ayurveda Day", "UNESCO Memory of the World Register" into the entry about the three Indian manuscripts added to it. That left **4,699**.
+
+That left 4,699, and a containment pass removed **65 more**: any entry whose words sit wholly inside another entry's words is the generic half of the same subject, so it goes — "11th Ayurveda Day" into "11th Ayurveda Day 2026 (Fixed Annual Date)", "Ahilyabai Holkar" into "Birth Anniversary of Lokmata Ahilyabai Holkar", "US Open 2026" into "Alexander Zverev Wins US Open 2026 Title". The pass repeats until nothing is contained in anything else.
+
+Three things were deliberately held back:
+
+- **Single-word entries** — "Maharashtra", "Cambodia", "Hampi" — are keywords in their own right and are never treated as a duplicate of a title that happens to contain them.
+- **Entries where the longer title changes the subject.** "Booker Prize 2026" is not "International Booker Prize 2026"; "India's Energy Sector" is not "India's Nuclear Energy Sector". A list of such words guards the merge.
+- **Twelve broad syllabus keywords** an article merely mentions — "Quantum Computing", "Snow Leopard", "Alzheimer's Disease", "Human-Wildlife Conflict" — which would otherwise survive only as one narrow story's title.
+
+**Species** was then cut out of Environment & Ecology as a subject of its own. The 244 species entries in the Environment section were lifted into it, so no name sits in both places — Environment & Ecology holds 515 entries and Species 239, and the subject filter offers the pair separately. Five merged on the way in: "Musk Deer" into "Alpine Musk Deer", "Golden Langur" into "Gee's Golden Langur", "Himalayan Pangolin" into "Himalayan Pangolin Recognised as Distinct Species", "Asiatic Wild Buffalo" into "Asiatic Wild Water Buffalo", and three separate entries for the Bolivian cat into one.
+
+The list is now **4,637 entries across eleven subjects, each listed once**, sorted A–Z inside its subject. Exact duplicates: zero.
+
+Every entry is a link to `https://www.google.com/search?q=<topic>`. The page carries `data-link="google"` on its `<body>`, and the renderer builds the search URL from the title, so the data file stores only the topic and its subject. Because 4,696 rows is far too many to paint at once, the renderer draws 120 at a time behind a **Show more** button, in a dense one-line layout.
+
+### A note on the article links
+
 The three publisher pages — TH Science, TH Explained and IE Explained — originally pointed at the wrong place: The Hindu's site search, The Hindu's front page, and The Indian Express's Explained section page. Every one of the 303 articles was then looked up against its publisher, and the links that could be confirmed were replaced with the article itself. The rest now open a Google search for the headline, which is the closest thing to the article that could be confirmed for them.
 
 | Page | Entries | Open the article | Open a Google search |
