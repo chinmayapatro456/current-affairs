@@ -62,8 +62,18 @@ current-affairs/
 ├── insights-ca/index.html
 ├── key-words/index.html
 ├── assets/
-│   ├── css/site.css            one stylesheet for every page
-│   ├── js/site.js              the list renderer (search, month and subject filters)
+│   ├── css/
+│   │   ├── tokens.css          the desk's design tokens — colours, type, spacing
+│   │   ├── base.css            the desk's components — nav, cards, tags, buttons
+│   │   ├── fonts.css           self-hosted Newsreader, Inter, JetBrains Mono
+│   │   ├── ca.css              only what the desk does not have: the list
+│   │   └── print.css
+│   ├── js/
+│   │   ├── theme.js            light/dark switch, remembered in localStorage
+│   │   ├── nav.js              mobile drawer and shared UI helpers
+│   │   ├── motion.js           the desk's motion layer
+│   │   └── ca.js               the list renderer (search, month and subject filters)
+│   ├── fonts/                  five woff2 files, self-hosted
 │   └── img/favicon.svg
 ├── data/
 │   ├── ca-index.js             window.CA_INDEX — counts, months, latest date per page
@@ -79,9 +89,15 @@ current-affairs/
 └── README.md
 ```
 
+## Design
+
+This site is not a separate look — it loads the **same design system as the main study desk**: `tokens.css` and `base.css` are copied verbatim from the `ias` repository, along with the same self-hosted Newsreader, Inter and JetBrains Mono, the same nav with the CP mark and the light/dark toggle, the same mobile drawer, the same band footer. A visitor moving between the two sites should not notice the join.
+
+`ca.css` adds only what the desk does not already have: the compilation list, its sticky month headers, and the landing card grid. Everything else — buttons, tags, cards, the empty state, the page header — is the desk's own component.
+
 ## How the pages work
 
-Every page is the same shell. `index.html` declares itself with `<body data-page="pib-backgrounders">`, loads that page's data file and `assets/js/site.js`, and the renderer draws the list from `window.CA_DATA['pib-backgrounders']`.
+Every page is the same shell. `index.html` declares itself with `<body data-page="pib-backgrounders">`, loads that page's data file and `assets/js/ca.js`, and the renderer draws the list from `window.CA_DATA['pib-backgrounders']`.
 
 Each entry is an object:
 
@@ -107,7 +123,7 @@ The renderer builds the month and subject menus from the data itself, so a filte
 4. Bump the cache stamp on every page after changing data, CSS or JS:
 
    ```bash
-   grep -rl 'v=20261215a' --include='*.html' . | xargs sed -i 's/v=20261215a/v=20270101a/g'
+   grep -rl 'v=20261215b' --include='*.html' . | xargs sed -i 's/v=20261215b/v=20270101a/g'
    ```
 
 5. Commit and push to `main`. Pages redeploys in a minute or two.
@@ -127,7 +143,7 @@ Then open <http://localhost:8000/>.
 - **GitHub Pages**, from the `main` branch, repository root, no build step, no backend. The data files are plain JavaScript, so nothing is compiled.
 - Pushing to `main` redeploys within a minute or two.
 - `404.html` is written and committed, but `custom_404` is still off for this Pages site — turn it on under Settings → Pages, or GitHub serves its own default page instead.
-- Plain HTML, CSS and vanilla JavaScript. No frameworks, no bundler, no third-party requests — no external fonts, no analytics, no CDN.
+- Plain HTML, CSS and vanilla JavaScript. No frameworks, no bundler, no third-party requests — fonts are self-hosted, there is no analytics and no CDN.
 - Light and dark follow `prefers-color-scheme`; the stylesheet also carries a print rule that drops the chrome and keeps the entries.
 
 ## Sources and fair use

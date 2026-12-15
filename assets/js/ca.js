@@ -1,6 +1,9 @@
-/* Current Affairs — list renderer.
-   Every page shares this file. The page declares itself with
-   <body data-page="th-explained"> and supplies its data global. */
+/* ==========================================================================
+   Current Affairs — list renderer
+   Every page declares itself with <body data-page="th-explained">, loads its
+   data file, and this script draws the list using the desk's own components
+   (.tag, .filterbar, .ca-item). No dependencies.
+   ========================================================================== */
 (function () {
   'use strict';
 
@@ -27,21 +30,23 @@
     return d.getDate() + ' ' + MONTHS[d.getMonth()].slice(0, 3) + ' ' + d.getFullYear();
   }
 
-  function entryHTML(r) {
+  function itemHTML(r) {
     var tags = [];
-    if (r.subject) tags.push('<span class="tag subject">' + esc(r.subject) + '</span>');
+    if (r.subject) tags.push('<span class="tag tag--accent">' + esc(r.subject) + '</span>');
     if (r.section) tags.push('<span class="tag">' + esc(r.section) + '</span>');
-    if (r.precision === 'Approximate') tags.push('<span class="tag">approx. date</span>');
-    if (r.linkNote) tags.push('<span class="tag">' + esc(r.linkNote) + '</span>');
-    tags.push('<a class="src" href="' + esc(r.url) + '" target="_blank" rel="noopener">source \u2197</a>');
+    if (r.precision === 'Approximate') tags.push('<span class="tag tag--warning">approx. date</span>');
+    if (r.linkNote) tags.push('<span class="tag tag--warning">' + esc(r.linkNote) + '</span>');
+    tags.push('<a class="ca-src" href="' + esc(r.url) + '" target="_blank" rel="noopener">Source \u2197</a>');
 
-    return '<article class="entry">' +
-      '<div class="when">' + esc(dayLabel(r)) +
-      '<span class="yr">' + esc(monthName(r.month)) + '</span></div>' +
-      '<div><h2><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' +
-      esc(r.title) + '</a></h2>' +
-      (r.summary ? '<p>' + esc(r.summary) + '</p>' : '') +
-      '<div class="tags">' + tags.join('') + '</div></div></article>';
+    return '<article class="ca-item">' +
+      '<div class="ca-when">' + esc(dayLabel(r)) +
+      '<span class="ca-month-name">' + esc(monthName(r.month)) + '</span></div>' +
+      '<div class="ca-body">' +
+      '<h3 class="ca-title"><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' +
+      esc(r.title) + '</a></h3>' +
+      (r.summary ? '<p class="ca-summary">' + esc(r.summary) + '</p>' : '') +
+      '<div class="ca-tags">' + tags.join('') + '</div>' +
+      '</div></article>';
   }
 
   function init() {
@@ -54,11 +59,8 @@
     var monthSel = document.getElementById('month');
     var subjSel = document.getElementById('subject');
     var countEl = document.getElementById('count');
-    if (!list) return;
+    if (!list || !all.length) return;   // pages with no material ship a static empty state
 
-    if (!all.length) return; // the page ships a static empty state
-
-    // ---- build the month and subject menus from the data
     var months = {}, subjects = {};
     all.forEach(function (r) {
       if (r.month) months[r.month] = (months[r.month] || 0) + 1;
@@ -68,25 +70,29 @@
     if (monthSel) {
       Object.keys(months).sort().reverse().forEach(function (m) {
         var o = document.createElement('option');
-        o.value = m; o.textContent = monthName(m) + ' (' + months[m] + ')';
+        o.value = m;
+        o.textContent = monthName(m) + ' (' + months[m] + ')';
         monthSel.appendChild(o);
       });
     }
+
     if (subjSel) {
-      var subjKeys = Object.keys(subjects).sort();
-      if (subjKeys.length < 2) {
-        subjSel.remove();          // nothing to choose between
+      var keys = Object.keys(subjects).sort();
+      if (keys.length < 2) {
+        subjSel.remove();          // a filter with one choice filters nothing
         subjSel = null;
       } else {
-        subjKeys.forEach(function (s) {
+        keys.forEach(function (s) {
           var o = document.createElement('option');
-          o.value = s; o.textContent = s + ' (' + subjects[s] + ')';
+          o.value = s;
+          o.textContent = s + ' (' + subjects[s] + ')';
           subjSel.appendChild(o);
         });
       }
     }
 
     var needle = '';
+
     function render() {
       var m = monthSel ? monthSel.value : '';
       var s = subjSel ? subjSel.value : '';
@@ -94,7 +100,8 @@
         if (m && r.month !== m) return false;
         if (s && r.subject !== s) return false;
         if (needle) {
-          var hay = (r.title + ' ' + r.summary + ' ' + r.subject + ' ' + (r.section || '')).toLowerCase();
+          var hay = (r.title + ' ' + r.summary + ' ' + r.subject + ' ' +
+            (r.section || '')).toLowerCase();
           if (hay.indexOf(needle) === -1) return false;
         }
         return true;
@@ -104,14 +111,17 @@
       rows.forEach(function (r) {
         if (!m && r.month !== lastMonth) {
           lastMonth = r.month;
-          html += '<h2 class="month-divider">' + esc(monthName(r.month)) + '</h2>';
+          html += '<h2 class="ca-month">' + esc(monthName(r.month)) + '</h2>';
         }
-        html += entryHTML(r);
+        html += itemHTML(r);
       });
 
-      list.innerHTML = html || '<p class="nojs">Nothing matches that filter. Clear the search box or pick another month.</p>';
+      list.innerHTML = html ||
+        '<p class="ca-summary" style="padding:1.5rem">Nothing matches that filter. ' +
+        'Clear the search box or pick another month.</p>';
+
       if (countEl) {
-        countEl.textContent = rows.length + ' of ' + all.length + ' entries';
+        countEl.innerHTML = '<strong>' + rows.length + '</strong> of ' + all.length + ' entries';
       }
     }
 
@@ -131,7 +141,8 @@
 
     document.addEventListener('keydown', function (e) {
       if (e.key === '/' && q && document.activeElement !== q) {
-        e.preventDefault(); q.focus();
+        e.preventDefault();
+        q.focus();
       }
     });
 
