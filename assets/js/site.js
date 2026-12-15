@@ -32,6 +32,7 @@
     if (r.subject) tags.push('<span class="tag subject">' + esc(r.subject) + '</span>');
     if (r.section) tags.push('<span class="tag">' + esc(r.section) + '</span>');
     if (r.precision === 'Approximate') tags.push('<span class="tag">approx. date</span>');
+    if (r.linkNote) tags.push('<span class="tag">' + esc(r.linkNote) + '</span>');
     tags.push('<a class="src" href="' + esc(r.url) + '" target="_blank" rel="noopener">source \u2197</a>');
 
     return '<article class="entry">' +

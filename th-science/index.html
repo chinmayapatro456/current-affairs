@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TH Science</title>
-<meta name="description" content="Science and technology from The Hindu, sorted by theme, with the concept behind the story written out.">
+<meta name="description" content="The Hindu’s science pages — features, Snapshots, the Science Quiz and Science Policy — sorted by theme, with the core of each piece kept.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/site.css?v=20261215a">
@@ -23,16 +23,22 @@
   <section class="pagehead">
     <p class="eyebrow">Compilation</p>
     <h1>TH Science</h1>
-    <p>Science and technology from The Hindu, sorted by theme, with the concept behind the story written out.</p>
-    <div class="meta-line"><span><b>0</b> entries</span><span>Not yet compiled</span><span>Source: The Hindu</span></div>
-    
+    <p>The Hindu’s science pages — features, Snapshots, the Science Quiz and Science Policy — sorted by theme, with the core of each piece kept.</p>
+    <div class="meta-line"><span><b>112</b> entries</span><span>January 2026 – December 2026</span><span>Source: The Hindu</span></div>
+    <p class="page-note">Most of these entries carry a site-search link rather than a direct article address: 106 of the 112 rows in the source index point at The Hindu’s own search for the headline, and only six are verified direct links. Those six open the article itself; the rest are tagged “site search” and open a search that puts the piece at the top. Fifty-seven rows carry no month at all and sit at the end under “Undated”.</p>
   </section>
-  <div class="empty">
-    <h2>Not yet compiled</h2>
-    <p>The Hindu’s science and technology coverage is being compiled from December 2026 onward. Until it is up, science and technology explainers from The Hindu sit on the TH Explained page.</p>
-    <p class="sources">Source: The Hindu. This page keeps its place in the set so the
-    structure stays fixed as material arrives.</p>
+  <div class="controls">
+    <label class="visually-hidden" for="q">Search this page</label>
+    <input type="search" id="q" placeholder="Search titles and takeaways" autocomplete="off">
+    <label class="visually-hidden" for="month">Filter by month</label>
+    <select id="month"><option value="">All months</option></select>
+    <label class="visually-hidden" for="subject">Filter by subject</label>
+    <select id="subject"><option value="">All subjects</option></select>
+    <span class="count" id="count">112 entries</span>
   </div>
+  <div class="list" id="list"></div>
+  <noscript><p class="nojs">This page builds its list with JavaScript. All 112 entries are in
+  <code>data/th-science.js</code> if you would rather read them raw.</p></noscript>
 
 </main>
 <footer>
@@ -41,6 +47,7 @@
     <span class="spacer"><a href="https://chinmayapatro456.github.io/ias/" target="_blank" rel="noopener">Main study desk ↗</a></span>
   </div>
 </footer>
-
+<script src="../data/th-science.js?v=20261215a"></script>
+<script src="../assets/js/site.js?v=20261215a"></script>
 </body>
 </html>

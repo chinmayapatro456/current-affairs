@@ -8,11 +8,11 @@ This is the current-affairs companion to my main study desk at <https://chinmaya
 
 ## What is live
 
-**1,117 entries**, June–November 2026, across five of the eight pages.
+**1,229 entries**, January–December 2026, across six of the eight pages.
 
 | Page | Entries | Period | Source |
 | --- | --- | --- | --- |
-| **TH Science** | — | not yet compiled | The Hindu |
+| **TH Science** | 112 | Jan–Dec 2026, 57 undated | The Hindu |
 | **TH Explained** | 89 | May–November 2026 | The Hindu |
 | **IE Explained** | 102 | May–November 2026 | The Indian Express |
 | **IE Essentials** | — | not yet compiled | The Indian Express |
@@ -21,11 +21,11 @@ This is the current-affairs companion to my main study desk at <https://chinmaya
 | **Insights CA** | 443 | June–November 2026 | INSIGHTS IAS |
 | **Key Words List** | — | not yet compiled | All sources |
 
-The three pages without material keep their place in the set and say so plainly on the page, rather than shipping an empty shell that looks broken.
+The two pages without material keep their place in the set and say so plainly on the page, rather than shipping an empty shell that looks broken.
 
 ## What each page holds
 
-- **TH Science** — Science and technology from The Hindu, sorted by theme, with the concept behind the story written out.
+- **TH Science** — The Hindu's science pages — Science Features, Snapshots, the Science Quiz, Science Policy and Speaking of Science — across nine themes from astronomy and particle physics to medicine and science ethics, with each piece's core kept.
 - **TH Explained** — The Hindu's explainers and context pieces: the event, the background, the debate and the way it can be asked. This page also carries a **Recurring themes** block — the seven threads that surface across the months (AI disruption, Census 2027, West Asia, China, exam reforms, climate and energy, judicial propriety) with the articles that carried them.
 - **IE Explained** — The Indian Express Explained section, date-wise, with each piece's core takeaways kept and approximate dates marked.
 - **IE Essentials** — The Indian Express UPSC Essentials feed — daily notes, Knowledge Nuggets, weekly pointers and Mains answer practice.
@@ -35,6 +35,12 @@ The three pages without material keep their place in the set and say so plainly 
 - **Key Words List** — A running glossary of the terms, reports, indices, schemes and doctrines that keep reappearing.
 
 Every entry names its source and links to it. Nothing here replaces the original.
+
+### A note on the TH Science page
+
+The source index links to The Hindu's own site search for most of its rows rather than to the article itself: 106 of the 112 carry a search URL, and only six are verified direct article links. Those six open the article; the rest are tagged **site search** and open a search that puts the piece at the top. Nothing was rewritten to look like a direct link.
+
+Fifty-seven rows carry no month in the source, so they sit at the end of the page under "Undated" rather than being given a guessed date.
 
 ### A note on the Insights page
 
@@ -97,7 +103,7 @@ The renderer builds the month and subject menus from the data itself, so a filte
 
 1. Append the month's entries to `data/<page>.js` for each page that has new material.
 2. Update `window.CA_INDEX` in `data/ca-index.js` — counts, months and the latest date per page — so the landing page and the page headers stay right.
-3. If a page had no entries before, also delete its `.empty` block in `index.html` and restore the `.controls` + `#list` markup, then re-add the two `<script>` tags at the bottom. Three pages are waiting on this.
+3. If a page had no entries before, also delete its `.empty` block in `index.html` and restore the `.controls` + `#list` markup, then re-add the two `<script>` tags at the bottom. Two pages are waiting on this.
 4. Bump the cache stamp on every page after changing data, CSS or JS:
 
    ```bash
