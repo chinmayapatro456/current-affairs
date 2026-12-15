@@ -8,7 +8,7 @@ This is the current-affairs companion to my main study desk at <https://chinmaya
 
 ## What is live
 
-**5,861 entries**, January–December 2026, across seven of the eight pages.
+**5,866 entries**, January–December 2026, across eight of the nine pages.
 
 | Page | Entries | Period | Source |
 | --- | --- | --- | --- |
@@ -19,7 +19,8 @@ This is the current-affairs companion to my main study desk at <https://chinmaya
 | **PIB Backgrounders** | 300 | June–November 2026 | Press Information Bureau |
 | **Vajiram CA** | 183 | June–November 2026 | Vajiram & Ravi |
 | **Insights CA** | 443 | June–November 2026 | INSIGHTS IAS |
-| **Key Words List** | 4,632 | May–October 2026 | Consolidated topic index |
+| **Species** | 239 | May–October 2026 | Environment & Ecology |
+| **Key Words List** | 4,398 | May–October 2026 | Consolidated topic index |
 
 The one page still without material — IE Essentials — keeps its place in the set and says so plainly on the page, rather than shipping an empty shell that looks broken.
 
@@ -32,9 +33,16 @@ The one page still without material — IE Essentials — keeps its place in the
 - **PIB Backgrounders** — Press Information Bureau Backgrounders, one row each, filterable by content type (backgrounder note, factsheet, feature, FAQ).
 - **Vajiram CA** — Vajiram & Ravi's daily Mains current-affairs pages, one row per day, opening the source page for that date.
 - **Insights CA** — Both INSIGHTS IAS feeds in one list: the daily current-affairs page and the day's editorials. The two arrived as separate workbooks and are merged here, de-duplicated by URL, with a filter to read one kind or the other.
-- **Key Words List** — Every current-affairs topic of May–October 2026 as one A–Z index: 4,632 topics across ten subjects, each opening a Google search for the term. Grouped by subject, searchable, and dense enough to scan a hundred at a time.
+- **Species** — The 239 species, plants and animals that turned up in the news, lifted out of the Environment section so the flora and fauna sit in one place instead of being scattered through 500 topic entries. Each opens a Google search for the name.
+- **Key Words List** — Every current-affairs topic of May–October 2026 as one A–Z index: 4,398 topics across ten subjects, each opening a Google search for the term. Grouped by subject, searchable, and dense enough to scan a hundred at a time.
 
 Every entry names its source and links to it. Nothing here replaces the original.
+
+### A note on the Species page
+
+The Environment & Ecology subject carried 749 entries, a large share of them one-line mentions of a plant, animal or fungus. Those 244 species entries were lifted out into their own page and removed from the glossary, so no name appears in both — the Environment subject is down to 515 entries and Species holds 239.
+
+Five went on the way in: "Musk Deer" folded into "Alpine Musk Deer", "Golden Langur" into "Gee's Golden Langur", "Himalayan Pangolin" into "Himalayan Pangolin Recognised as Distinct Species", "Asiatic Wild Buffalo" into "Asiatic Wild Water Buffalo", and the three separate entries for the Bolivian cat became one.
 
 ### A note on the Key Words page
 
@@ -67,6 +75,12 @@ A replacement link is only accepted when three things hold: the host is the publ
 Each entry carries its own label, so a row that opens the publisher's article reads **Source ↗** and a row that falls back to a search reads **Google ↗**. The page note repeats the count, so the difference is never hidden.
 
 Dates came from the same search results: 26 of TH Science's 57 undated rows now carry the real publication day, and 95 month-only labels across TH Explained and IE Explained were replaced with the exact day found. No date that was already exact was moved.
+
+### A note on the Species page
+
+The Environment & Ecology subject carried 749 entries, a large share of them one-line mentions of a plant, animal or fungus. Those 244 species entries were lifted out into their own page and removed from the glossary, so no name appears in both — the Environment subject is down to 515 entries and Species holds 239.
+
+Five went on the way in: "Musk Deer" folded into "Alpine Musk Deer", "Golden Langur" into "Gee's Golden Langur", "Himalayan Pangolin" into "Himalayan Pangolin Recognised as Distinct Species", "Asiatic Wild Buffalo" into "Asiatic Wild Water Buffalo", and the three separate entries for the Bolivian cat became one.
 
 ### A note on the Key Words page
 
@@ -108,6 +122,7 @@ current-affairs/
 ├── pib-backgrounders/index.html
 ├── vajiram-ca/index.html
 ├── insights-ca/index.html
+├── species/index.html
 ├── key-words/index.html
 ├── assets/
 │   ├── css/
@@ -132,6 +147,7 @@ current-affairs/
 │   ├── pib-backgrounders.js    window.CA_DATA['pib-backgrounders']
 │   ├── vajiram-ca.js           window.CA_DATA['vajiram-ca']
 │   ├── insights-ca.js          window.CA_DATA['insights-ca']
+│   ├── species.js              window.CA_DATA['species']
 │   └── key-words.js            window.CA_DATA['key-words']
 ├── 404.html
 └── README.md

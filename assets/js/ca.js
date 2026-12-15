@@ -49,10 +49,12 @@
     return r.month ? monthName(r.month) : (r.subject || '');
   }
 
-  function itemHTML(r) {
+  function itemHTML(r, showSubject) {
     var href = urlFor(r);
     var tags = [];
-    if (r.subject) tags.push('<span class="tag tag--accent">' + esc(r.subject) + '</span>');
+    if (r.subject && showSubject !== false) {
+      tags.push('<span class="tag tag--accent">' + esc(r.subject) + '</span>');
+    }
     if (r.section) tags.push('<span class="tag">' + esc(r.section) + '</span>');
     if (r.precision === 'Approximate') tags.push('<span class="tag tag--warning">approx. date</span>');
     if (r.linkNote) tags.push('<span class="tag tag--warning">' + esc(r.linkNote) + '</span>');
@@ -112,6 +114,7 @@
     if (monthSel) monthSel = fill(monthSel, months, 'month', true);
     if (subjSel) subjSel = fill(subjSel, subjects, 'subject', false);
 
+    var showSubject = Object.keys(subjects).length > 1;
     var needle = '';
     var filtered = all;
     var shown = 0;
@@ -134,7 +137,7 @@
           lastGroup = g;
           html += '<h2 class="ca-month">' + esc(groupLabel(r)) + '</h2>';
         }
-        html += itemHTML(r);
+        html += itemHTML(r, showSubject);
       }
       list.innerHTML = html || '<p class="ca-summary" style="padding:1.5rem">Nothing matches ' +
         'that filter. Clear the search box or pick another subject.</p>';
