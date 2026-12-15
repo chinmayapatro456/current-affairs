@@ -81,13 +81,8 @@ window.CA_INDEX = {
       "2026-11"
     ]
   },
-  "species": {
-    "count": 239,
-    "latest": "",
-    "months": []
-  },
   "key-words": {
-    "count": 4398,
+    "count": 4637,
     "latest": "",
     "months": []
   }
