@@ -4,57 +4,64 @@ Monthly current-affairs compilations for UPSC Civil Services preparation, publis
 
 **Live site:** <https://chinmayapatro456.github.io/current-affairs/>
 
-This is the current-affairs companion to my main study desk at <https://chinmayapatro456.github.io/ias/>. The desk covers the exam itself — syllabus, Mains and Optional PYQs, Prelims and CSAT practice, the atlas and the policy blog. This repository holds the day-to-day reading: what happened, when, and why it matters for the exam.
+This is the current-affairs companion to my main study desk at <https://chinmayapatro456.github.io/ias/>. The desk covers the exam itself — syllabus, Mains and Optional PYQs, Prelims and CSAT practice, the atlas and the policy blog. This repository holds the daily reading: eight pages, one per source I actually read, compiled month by month.
 
-## What is in here
+## Pages
 
-Each month gets one page: the month's news sorted into the subjects the papers are actually set from, with a short note on the angle an answer can take. Nothing is reproduced wholesale — every item names where it came from, and the source is the thing to read.
+| Page | Folder | What it holds |
+| --- | --- | --- |
+| **TH Science** | `th-science/` | Science and technology stories from The Hindu, sorted by theme — space, health, energy, computing, defence research — with the concept behind the story written out |
+| **TH Explained** | `th-explained/` | The Hindu's explainer pieces, condensed to what an answer needs: the event, the background, the debate, the way it can be asked |
+| **IE Explained** | `ie-explained/` | The Indian Express Explained section, same treatment — the explainers that carry a static-syllabus hook are flagged as such |
+| **IE Essentials** | `ie-essentials/` | The Indian Express UPSC Essentials feed — daily current-affairs notes, Knowledge Nuggets, weekly pointers and Mains answer practice, compiled weekly |
+| **PIB Backgrounders** | `pib-backgrounders/` | Press Information Bureau Backgrounders, summarised one by one with the launch date, nodal ministry, outlay, targets and the GS paper each belongs to |
+| **Vajiram CA** | `vajiram-ca/` | Vajiram & Ravi's current-affairs material, reorganised by GS paper rather than by date, so a month can be revised paper by paper |
+| **Insights CA** | `insights-ca/` | INSIGHTS IAS current-affairs notes, kept close to the source order with the static link added under each item |
+| **Key Words List** | `key-words/` | A running glossary — the terms, reports, indices, schemes and doctrines that keep reappearing across sources, each with a one-line definition, the month it surfaced and the paper it belongs to |
 
-- **Polity & Governance** — bills, judgments, institutions, commissions, appointments.
-- **Economy** — policy rates, budget and survey material, indices, trade, schemes.
-- **Environment & Ecology** — notifications, species, conventions, climate negotiations.
-- **Geography** — disasters, mapping-relevant events, monsoons, resource news.
-- **Science & Technology** — space, health, defence, digital policy, awards.
-- **International Relations** — summits, agreements, groupings, India's neighbourhood.
-- **Society & Social Justice** — welfare, education, health schemes, reports.
-- **History, Art & Culture** — heritage, excavations, festivals with a paper angle.
-- **Prelims pointers** — one-line facts, places on a map, full forms, firsts.
-- **Mains angles** — a question or two per theme with a short structure to write to.
+Every item names where it came from and links to it. The compilation is a map to the source, not a replacement for it.
 
 ## Repository layout
 
 ```
 current-affairs/
-├── index.html              landing page — latest month first, archive by year
-├── 2026/
-│   ├── november/
-│   │   └── index.html
-│   └── december/
-│       └── index.html
+├── index.html                  landing page — the eight pages, plus the latest items across all of them
+├── th-science/index.html
+├── th-explained/index.html
+├── ie-explained/index.html
+├── ie-essentials/index.html
+├── pib-backgrounders/index.html
+├── vajiram-ca/index.html
+├── insights-ca/index.html
+├── key-words/index.html
 ├── assets/
 │   ├── css/site.css
 │   ├── js/site.js
 │   ├── fonts/
 │   └── img/
 ├── data/
-│   ├── ca-index.js         window.CA_INDEX — month list, counts, subject tags
-│   └── ca-2026-12.js       window.CA_DATA['2026-12'] — one month's items
+│   ├── ca-index.js             window.CA_INDEX — page list, counts, latest date
+│   ├── th-science.js           window.CA_TH_SCIENCE
+│   ├── th-explained.js         window.CA_TH_EXPLAINED
+│   ├── ie-explained.js         window.CA_IE_EXPLAINED
+│   ├── ie-essentials.js        window.CA_IE_ESSENTIALS
+│   ├── pib-backgrounders.js    window.CA_PIB
+│   ├── vajiram-ca.js           window.CA_VAJIRAM
+│   ├── insights-ca.js          window.CA_INSIGHTS
+│   └── key-words.js            window.KEY_WORDS
 ├── 404.html
 └── README.md
 ```
 
-Content lives in `/data/` as plain browser globals, the same pattern as the main desk, so a new month means a new data file and a rebuilt index — no HTML surgery.
+Content lives in `/data/` as plain browser globals, the same pattern as the main desk, so adding a month means editing one data file per page and letting the page rebuild itself.
 
-| File | Global | Purpose |
-| --- | --- | --- |
-| `data/ca-index.js` | `window.CA_INDEX` | Ordered month list with item counts and subject tags, read by the landing page and the archive |
-| `data/ca-2026-12.js` | `window.CA_DATA['2026-12']` | One month: items grouped by subject, each with date, headline, summary, exam angle and source |
+Each entry carries `date`, `title`, `subject`, `summary`, `angle` (the exam use) and `source` (outlet plus link). Key Words entries carry `term`, `definition`, `subject` and the `month` they first appeared in.
 
 ## Adding a month
 
-1. Create `data/ca-YYYY-MM.js` exporting `window.CA_DATA['YYYY-MM']`.
-2. Add the month to `window.CA_INDEX` in `data/ca-index.js` — newest first.
-3. Create the page at `YYYY/monthname/index.html`, loading the shared CSS, `site.js`, the index and that month's data file.
+1. Append the month's items to the data file for each page that has them — `data/th-science.js`, `data/pib-backgrounders.js` and so on. Nothing else on the page needs touching.
+2. Add any new terms to `data/key-words.js`, alphabetically, with the month they surfaced.
+3. Update `window.CA_INDEX` with the new counts and latest date so the landing page and the month filter stay right.
 4. Bump the `?v=<stamp>` query on the stylesheet and script tags so returning visitors do not get a cached copy.
 5. Commit and push to `main`. Pages redeploys in a minute or two.
 
@@ -89,10 +96,12 @@ In this repository, every page links back to the desk at <https://chinmayapatro4
 
 ## Sources and fair use
 
-- Every item names the outlet or report it came from, and links to it. Read the original before quoting it in an answer.
-- Government material — PIB releases, ministry notifications, bills, judgments, Economic Survey and Budget documents — is quoted as the primary source wherever it exists.
-- Nothing here is a substitute for the official text. Scheme names, dates, figures and article numbers get checked against the primary document before they go into an answer.
-- I am not affiliated with UPSC, Drishti IAS, NextIAS, INSIGHTS IAS or any coaching institution. This is a personal study record, published in case it saves someone else the compilation time.
+- **The Hindu** — Science and Explained articles; each item links to the original.
+- **The Indian Express** — Explained and the UPSC Essentials feed. Several of these are behind the Express UPSC subscription; the compilation links to them rather than reproducing them.
+- **Press Information Bureau** — Backgrounders are government releases, so they are quoted as the primary source and treated as the authority on dates, outlays and ministry names.
+- **Vajiram & Ravi** and **INSIGHTS IAS** — coaching material, credited and linked; the compilation regroups it for revision and does not present it as mine.
+- Figures, scheme names and article numbers are checked against the primary document — the PIB release, the bill, the judgment, the survey — before they go into an answer. Where a source and the primary document disagree, the primary document wins and the discrepancy is noted.
+- I am not affiliated with UPSC, The Hindu, The Indian Express, PIB, Vajiram & Ravi or INSIGHTS IAS. This is a personal study record, published in case it saves someone else the compilation time.
 
 ## Related repositories
 
