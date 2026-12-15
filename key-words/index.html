@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A running glossary — the terms, reports, indices, schemes and doctrines that keep reappearing across sources.">
+  <meta name="description" content="Every current-affairs topic of May–October 2026 in one A–Z index — 5,251 topics across ten subjects, each opening a Google search for the term.">
   <title>Key Words List — Current Affairs</title>
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
   <link rel="canonical" href="https://chinmayapatro456.github.io/current-affairs/key-words/">
@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="../assets/css/ca.css?v=20261215b">
   <link rel="stylesheet" href="../assets/css/print.css?v=20261215b" media="print">
 </head>
-<body class="page-ca" data-page="key-words">
+<body class="page-ca" data-page="key-words" data-link="google">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="site-nav">
@@ -117,19 +117,31 @@
       <div class="container">
         <p class="eyebrow">Compilation</p>
         <h1>Key Words List</h1>
-        <p class="lead">A running glossary — the terms, reports, indices, schemes and doctrines that keep reappearing across sources.</p>
-        <div class="ca-meta"><span class="tag tag--accent">0 entries</span><span class="tag">Not yet compiled</span><span class="tag">Source: All sources</span></div>
+        <p class="lead">Every current-affairs topic of May–October 2026 in one A–Z index — 5,251 topics across ten subjects, each opening a Google search for the term.</p>
+        <div class="ca-meta"><span class="tag tag--accent">5,251 entries</span><span class="tag">Source: Consolidated topic index</span></div>
+        <div class="notice ca-note">Two attachments held the same index — the consolidated subject-wise document and its PDF rendering — so merging them gave the same 5,281 topics, and 30 duplicates were then removed: two exact repeats and twenty-eight that were the same topic written twice (“1st” against “First”, a stray year, a bracketed subtitle). What is left is 5,251 entries, each listed once. Touch any entry to open a Google search for it.</div>
       </div>
     </section>
 
-  <div class="container">
-    <div class="section">
-      <div class="empty-state">
-        <h3>Not yet compiled</h3>
-        <p>The glossary fills as terms recur across sources. Each entry will carry a one-line definition, the month it surfaced and the paper it belongs to.</p>
-        <p class="ca-empty-link"><a class="btn btn-secondary btn-sm" href="../index.html">See what is live</a></p>
-      </div>
+  <div class="ca-filterbar">
+    <div class="container filterbar-row">
+      <label class="sr-only" for="q">Search this page</label>
+      <input class="input" type="search" id="q" placeholder="Search 5,251 topics" autocomplete="off">
+      <label class="sr-only" for="month">Filter by month</label>
+      <select class="select" id="month"><option value="">All months</option></select>
+      <label class="sr-only" for="subject">Filter by subject</label>
+      <select class="select" id="subject"><option value="">All subjects</option></select>
+      <span class="filterbar-spacer"></span>
+      <p class="filterbar-count" id="count">5251 entries</p>
     </div>
+  </div>
+
+  <div class="container">
+    <div class="ca-list ca-list--dense" id="list">
+      <noscript><p class="ca-summary" style="padding:1.5rem">This list is drawn with JavaScript.
+      The 5251 entries live in <code>data/key-words.js</code>.</p></noscript>
+    </div>
+    <p class="ca-more"><button type="button" class="btn btn-secondary btn-sm" id="more" hidden></button></p>
   </div>
 
   </main>
@@ -165,6 +177,7 @@
   <script src="../assets/js/theme.js?v=20261215b" defer></script>
   <script src="../assets/js/nav.js?v=20261215b" defer></script>
   <script src="../assets/js/motion.js?v=20261215b" defer></script>
+  <script src="../data/key-words.js?v=20261215b" defer></script>
   <script src="../assets/js/ca.js?v=20261215b" defer></script>
 </body>
 </html>

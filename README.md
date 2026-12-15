@@ -8,7 +8,7 @@ This is the current-affairs companion to my main study desk at <https://chinmaya
 
 ## What is live
 
-**1,229 entries**, January–December 2026, across six of the eight pages.
+**6,480 entries**, January–December 2026, across seven of the eight pages.
 
 | Page | Entries | Period | Source |
 | --- | --- | --- | --- |
@@ -19,9 +19,9 @@ This is the current-affairs companion to my main study desk at <https://chinmaya
 | **PIB Backgrounders** | 300 | June–November 2026 | Press Information Bureau |
 | **Vajiram CA** | 183 | June–November 2026 | Vajiram & Ravi |
 | **Insights CA** | 443 | June–November 2026 | INSIGHTS IAS |
-| **Key Words List** | — | not yet compiled | All sources |
+| **Key Words List** | 5,251 | May–October 2026 | Consolidated topic index |
 
-The two pages without material keep their place in the set and say so plainly on the page, rather than shipping an empty shell that looks broken.
+The one page still without material — IE Essentials — keeps its place in the set and says so plainly on the page, rather than shipping an empty shell that looks broken.
 
 ## What each page holds
 
@@ -32,9 +32,17 @@ The two pages without material keep their place in the set and say so plainly on
 - **PIB Backgrounders** — Press Information Bureau Backgrounders, one row each, filterable by content type (backgrounder note, factsheet, feature, FAQ).
 - **Vajiram CA** — Vajiram & Ravi's daily Mains current-affairs pages, one row per day, opening the source page for that date.
 - **Insights CA** — Both INSIGHTS IAS feeds in one list: the daily current-affairs page and the day's editorials. The two arrived as separate workbooks and are merged here, de-duplicated by URL, with a filter to read one kind or the other.
-- **Key Words List** — A running glossary of the terms, reports, indices, schemes and doctrines that keep reappearing.
+- **Key Words List** — Every current-affairs topic of May–October 2026 as one A–Z index: 5,251 topics across ten subjects, each opening a Google search for the term. Grouped by subject, searchable, and dense enough to scan a hundred at a time.
 
 Every entry names its source and links to it. Nothing here replaces the original.
+
+### A note on the Key Words page
+
+Two attachments held the same index — the consolidated subject-wise document and its PDF rendering — with identical per-subject counts (383, 820, 846, 9, 403, 350, 626, 800, 713, 331). Merging them therefore gave the same 5,281 topics, and **30 duplicates were then removed**: two exact repeats after normalising punctuation, and twenty-eight pairs that were the same topic written twice — "1st" against "First", a stray year suffix, a bracketed subtitle. What is left is 5,251 entries, each listed once, sorted A–Z inside its subject.
+
+Every entry is a link to `https://www.google.com/search?q=<topic>`. The page carries `data-link="google"` on its `<body>`, and the renderer builds the search URL from the title, so the data file stores only the topic and its subject.
+
+Because 5,251 rows is far too many to paint at once, the renderer draws 120 at a time behind a **Show more** button, and the list switches to a dense one-line layout. Both behaviours come from `ca.js` and apply to any page whose list is long.
 
 ### A note on the TH Science page
 
@@ -119,7 +127,7 @@ The renderer builds the month and subject menus from the data itself, so a filte
 
 1. Append the month's entries to `data/<page>.js` for each page that has new material.
 2. Update `window.CA_INDEX` in `data/ca-index.js` — counts, months and the latest date per page — so the landing page and the page headers stay right.
-3. If a page had no entries before, also delete its `.empty` block in `index.html` and restore the `.controls` + `#list` markup, then re-add the two `<script>` tags at the bottom. Two pages are waiting on this.
+3. If a page had no entries before, also delete its `.empty` block in `index.html` and restore the `.controls` + `#list` markup, then re-add the two `<script>` tags at the bottom. One page is waiting on this.
 4. Bump the cache stamp on every page after changing data, CSS or JS:
 
    ```bash

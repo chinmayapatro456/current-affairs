@@ -318,3 +318,54 @@
     transition: none;
   }
 }
+
+/* Entries with no date (the glossary): single column, no date gutter. */
+.ca-item--bare {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.ca-more {
+  margin: 0 0 var(--space-12);
+  text-align: center;
+}
+
+.ca-more button[hidden] {
+  display: none;
+}
+
+/* Dense list — the 5,000-entry glossary reads as one line per topic. */
+.ca-list--dense .ca-item {
+  padding: var(--space-3) var(--space-5);
+  align-items: baseline;
+}
+
+.ca-list--dense .ca-body {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.ca-list--dense .ca-title {
+  font-size: 1rem;
+  margin: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ca-list--dense .ca-tags {
+  flex: 0 0 auto;
+  justify-content: flex-end;
+}
+
+@media (max-width: 46rem) {
+  .ca-list--dense .ca-body {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+
+  .ca-list--dense .ca-tags {
+    justify-content: flex-start;
+  }
+}

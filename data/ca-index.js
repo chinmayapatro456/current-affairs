@@ -82,7 +82,7 @@ window.CA_INDEX = {
     ]
   },
   "key-words": {
-    "count": 0,
+    "count": 5251,
     "latest": "",
     "months": []
   }
