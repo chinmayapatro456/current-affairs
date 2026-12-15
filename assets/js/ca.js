@@ -121,9 +121,9 @@
     var shown = 0;
 
     function paint(reset) {
-      if (reset) shown = 0;
-      shown = Math.min(filtered.length, shown + (reset ? CHUNK : 0));
-      if (reset && filtered.length <= CHUNK) shown = filtered.length;
+      // reset draws the first chunk; every click after that adds the next one
+      shown = reset ? Math.min(filtered.length, CHUNK)
+                    : Math.min(filtered.length, shown + CHUNK);
 
       var html = '', lastGroup = null;
       var groupByMonth = !!filtered.length && !!filtered[0].month;
