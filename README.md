@@ -8,7 +8,7 @@ This is the current-affairs companion to my main study desk at <https://chinmaya
 
 ## What is live
 
-**674 entries**, June–November 2026, across four of the eight pages.
+**1,117 entries**, June–November 2026, across five of the eight pages.
 
 | Page | Entries | Period | Source |
 | --- | --- | --- | --- |
@@ -18,10 +18,10 @@ This is the current-affairs companion to my main study desk at <https://chinmaya
 | **IE Essentials** | — | not yet compiled | The Indian Express |
 | **PIB Backgrounders** | 300 | June–November 2026 | Press Information Bureau |
 | **Vajiram CA** | 183 | June–November 2026 | Vajiram & Ravi |
-| **Insights CA** | — | not yet compiled | INSIGHTS IAS |
+| **Insights CA** | 443 | June–November 2026 | INSIGHTS IAS |
 | **Key Words List** | — | not yet compiled | All sources |
 
-The four pages without material keep their place in the set and say so plainly on the page, rather than shipping an empty shell that looks broken.
+The three pages without material keep their place in the set and say so plainly on the page, rather than shipping an empty shell that looks broken.
 
 ## What each page holds
 
@@ -31,10 +31,16 @@ The four pages without material keep their place in the set and say so plainly o
 - **IE Essentials** — The Indian Express UPSC Essentials feed — daily notes, Knowledge Nuggets, weekly pointers and Mains answer practice.
 - **PIB Backgrounders** — Press Information Bureau Backgrounders, one row each, filterable by content type (backgrounder note, factsheet, feature, FAQ).
 - **Vajiram CA** — Vajiram & Ravi's daily Mains current-affairs pages, one row per day, opening the source page for that date.
-- **Insights CA** — INSIGHTS IAS current-affairs notes.
+- **Insights CA** — Both INSIGHTS IAS feeds in one list: the daily current-affairs page and the day's editorials. The two arrived as separate workbooks and are merged here, de-duplicated by URL, with a filter to read one kind or the other.
 - **Key Words List** — A running glossary of the terms, reports, indices, schemes and doctrines that keep reappearing.
 
 Every entry names its source and links to it. Nothing here replaces the original.
+
+### A note on the Insights page
+
+The daily current-affairs page and the daily editorials came as two workbooks. Merging them gave 443 rows, and checking them found no repeated URL, no repeated article address and no day listed twice — so all 443 were kept. The only near-match pair in the whole set turned out to be two genuinely different pieces, on India–New Zealand and India–Switzerland relations.
+
+INSIGHTS IAS lists carry no headline, only a link, so the titles on that page are built from the article address (`the-pm-svanidhi-completes-six-years` becomes "The PM Svanidhi Completes Six Years"). They are a reading aid, not the published headline; the link opens the original.
 
 ## Repository layout
 
@@ -91,7 +97,7 @@ The renderer builds the month and subject menus from the data itself, so a filte
 
 1. Append the month's entries to `data/<page>.js` for each page that has new material.
 2. Update `window.CA_INDEX` in `data/ca-index.js` — counts, months and the latest date per page — so the landing page and the page headers stay right.
-3. If a page had no entries before, also delete its `.empty` block in `index.html` and restore the `.controls` + `#list` markup, then re-add the two `<script>` tags at the bottom. Four pages are waiting on this.
+3. If a page had no entries before, also delete its `.empty` block in `index.html` and restore the `.controls` + `#list` markup, then re-add the two `<script>` tags at the bottom. Three pages are waiting on this.
 4. Bump the cache stamp on every page after changing data, CSS or JS:
 
    ```bash

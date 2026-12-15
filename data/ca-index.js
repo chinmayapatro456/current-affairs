@@ -59,9 +59,16 @@ window.CA_INDEX = {
     ]
   },
   "insights-ca": {
-    "count": 0,
-    "latest": "",
-    "months": []
+    "count": 443,
+    "latest": "2026-11-30",
+    "months": [
+      "2026-06",
+      "2026-07",
+      "2026-08",
+      "2026-09",
+      "2026-10",
+      "2026-11"
+    ]
   },
   "key-words": {
     "count": 0,
