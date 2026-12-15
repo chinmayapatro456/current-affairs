@@ -8,7 +8,7 @@ This is the current-affairs companion to my main study desk at <https://chinmaya
 
 ## What is live
 
-**5,925 entries**, January–December 2026, across seven of the eight pages.
+**5,861 entries**, January–December 2026, across seven of the eight pages.
 
 | Page | Entries | Period | Source |
 | --- | --- | --- | --- |
@@ -19,7 +19,7 @@ This is the current-affairs companion to my main study desk at <https://chinmaya
 | **PIB Backgrounders** | 300 | June–November 2026 | Press Information Bureau |
 | **Vajiram CA** | 183 | June–November 2026 | Vajiram & Ravi |
 | **Insights CA** | 443 | June–November 2026 | INSIGHTS IAS |
-| **Key Words List** | 4,696 | May–October 2026 | Consolidated topic index |
+| **Key Words List** | 4,632 | May–October 2026 | Consolidated topic index |
 
 The one page still without material — IE Essentials — keeps its place in the set and says so plainly on the page, rather than shipping an empty shell that looks broken.
 
@@ -32,7 +32,7 @@ The one page still without material — IE Essentials — keeps its place in the
 - **PIB Backgrounders** — Press Information Bureau Backgrounders, one row each, filterable by content type (backgrounder note, factsheet, feature, FAQ).
 - **Vajiram CA** — Vajiram & Ravi's daily Mains current-affairs pages, one row per day, opening the source page for that date.
 - **Insights CA** — Both INSIGHTS IAS feeds in one list: the daily current-affairs page and the day's editorials. The two arrived as separate workbooks and are merged here, de-duplicated by URL, with a filter to read one kind or the other.
-- **Key Words List** — Every current-affairs topic of May–October 2026 as one A–Z index: 4,696 topics across ten subjects, each opening a Google search for the term. Grouped by subject, searchable, and dense enough to scan a hundred at a time.
+- **Key Words List** — Every current-affairs topic of May–October 2026 as one A–Z index: 4,632 topics across ten subjects, each opening a Google search for the term. Grouped by subject, searchable, and dense enough to scan a hundred at a time.
 
 Every entry names its source and links to it. Nothing here replaces the original.
 
@@ -40,9 +40,15 @@ Every entry names its source and links to it. Nothing here replaces the original
 
 The index arrived twice — as a consolidated document and as its PDF rendering — with identical per-subject counts, so merging them gave the same 5,281 topics. A deduplicated pass then removed 582 near-duplicates and logged each removal: "Padma Awards" and "Padma Awards 2026" collapsing into one entry, "Ayurveda Day" into "11th Ayurveda Day", "UNESCO Memory of the World Register" into the entry about the three Indian manuscripts added to it. That left **4,699**.
 
-Three pairs still described one thing, so they were merged by exact title — "International Booker Prize" with "International Booker Prize 2026", "India's First Hydrogen Train" with "India's 1st Hydrogen-Powered Train", and the two differently-worded entries for the Surya fleet support ship. The list is now **4,696 entries, each listed once**, sorted A–Z inside its subject.
+That left 4,699, and a containment pass removed **65 more**: any entry whose words sit wholly inside another entry's words is the generic half of the same subject, so it goes — "11th Ayurveda Day" into "11th Ayurveda Day 2026 (Fixed Annual Date)", "Ahilyabai Holkar" into "Birth Anniversary of Lokmata Ahilyabai Holkar", "US Open 2026" into "Alexander Zverev Wins US Open 2026 Title". The pass repeats until nothing is contained in anything else.
 
-Merging by fuzzy similarity was tried first and rejected: at this level it also collapses Kali against Kawal Tiger Reserve, Sankh against Sankosh River, and India–Slovakia against India–Slovenia. Those six pairs remain in the list precisely because they are different subjects, not duplicates.
+Three things were deliberately held back:
+
+- **Single-word entries** — "Maharashtra", "Cambodia", "Hampi" — are keywords in their own right and are never treated as a duplicate of a title that happens to contain them.
+- **Entries where the longer title changes the subject.** "Booker Prize 2026" is not "International Booker Prize 2026"; "India's Energy Sector" is not "India's Nuclear Energy Sector". A list of such words guards the merge.
+- **Twelve broad syllabus keywords** an article merely mentions — "Quantum Computing", "Snow Leopard", "Alzheimer's Disease", "Human-Wildlife Conflict" — which would otherwise survive only as one narrow story's title.
+
+The list is now **4,632 entries, each listed once**, sorted A–Z inside its subject. Exact duplicates: zero.
 
 Every entry is a link to `https://www.google.com/search?q=<topic>`. The page carries `data-link="google"` on its `<body>`, and the renderer builds the search URL from the title, so the data file stores only the topic and its subject. Because 4,696 rows is far too many to paint at once, the renderer draws 120 at a time behind a **Show more** button, in a dense one-line layout.
 
