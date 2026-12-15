@@ -46,6 +46,30 @@ Because 5,251 rows is far too many to paint at once, the renderer draws 120 at a
 
 ### A note on the article links
 
+The three publisher pages — TH Science, TH Explained and IE Explained — originally pointed at the wrong place: The Hindu's site search, The Hindu's front page, and The Indian Express's Explained section page. Every one of the 303 articles was then looked up against its publisher, and the links that could be confirmed were replaced with the article itself. The rest now open a Google search for the headline, which is the closest thing to the article that could be confirmed for them.
+
+| Page | Entries | Open the article | Open a Google search |
+| --- | --- | --- | --- |
+| TH Science | 112 | 68 | 44 |
+| TH Explained | 89 | 72 | 17 |
+| IE Explained | 102 | 88 | 14 |
+
+A replacement link is only accepted when three things hold: the host is the publisher's own, the path is an article page rather than a search or section page, and the headline's own words appear in the URL — or, failing that, the publication date shown in the search result agrees with the month already recorded. Nothing was constructed by guessing a URL pattern.
+
+Each entry carries its own label, so a row that opens the publisher's article reads **Source ↗** and a row that falls back to a search reads **Google ↗**. The page note repeats the count, so the difference is never hidden.
+
+Dates came from the same search results: 26 of TH Science's 57 undated rows now carry the real publication day, and 95 month-only labels across TH Explained and IE Explained were replaced with the exact day found. No date that was already exact was moved.
+
+### A note on the Key Words page
+
+Two attachments held the same index — the consolidated subject-wise document and its PDF rendering — with identical per-subject counts (383, 820, 846, 9, 403, 350, 626, 800, 713, 331). Merging them therefore gave the same 5,281 topics, and **30 duplicates were then removed**: two exact repeats after normalising punctuation, and twenty-eight pairs that were the same topic written twice — "1st" against "First", a stray year suffix, a bracketed subtitle. What is left is 5,251 entries, each listed once, sorted A–Z inside its subject.
+
+Every entry is a link to `https://www.google.com/search?q=<topic>`. The page carries `data-link="google"` on its `<body>`, and the renderer builds the search URL from the title, so the data file stores only the topic and its subject.
+
+Because 5,251 rows is far too many to paint at once, the renderer draws 120 at a time behind a **Show more** button, and the list switches to a dense one-line layout. Both behaviours come from `ca.js` and apply to any page whose list is long.
+
+### A note on the article links
+
 The three publisher pages — TH Science, TH Explained and IE Explained — originally pointed at the wrong place: The Hindu's site search, The Hindu's front page, and The Indian Express's Explained section page. Every one of the 303 articles was then looked up against its publisher, and the links that could be confirmed were replaced with the article itself:
 
 | Page | Entries | Now open the article | Still a fallback |

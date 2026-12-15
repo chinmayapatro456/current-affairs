@@ -56,8 +56,9 @@
     if (r.section) tags.push('<span class="tag">' + esc(r.section) + '</span>');
     if (r.precision === 'Approximate') tags.push('<span class="tag tag--warning">approx. date</span>');
     if (r.linkNote) tags.push('<span class="tag tag--warning">' + esc(r.linkNote) + '</span>');
+    var label = r.linkLabel || (LINK_MODE === 'google' ? 'Google' : 'Source');
     tags.push('<a class="ca-src" href="' + esc(href) + '" target="_blank" rel="noopener">' +
-      (LINK_MODE === 'google' ? 'Google' : 'Source') + ' \u2197</a>');
+      esc(label) + ' \u2197</a>');
 
     var when = dayLabel(r);
     var sub = r.month ? monthName(r.month) : (LINK_MODE === 'google' ? '' : '');
