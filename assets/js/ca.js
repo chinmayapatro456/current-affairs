@@ -90,6 +90,7 @@
     var subjSel = document.getElementById('subject');
     var countEl = document.getElementById('count');
     var moreBtn = document.getElementById('more');
+    var moreHint = document.getElementById('more-hint');
     if (!list || !all.length) return;
 
     var months = {}, subjects = {};
@@ -145,9 +146,12 @@
       if (moreBtn) {
         var left = filtered.length - shown;
         moreBtn.hidden = left <= 0;
-        moreBtn.textContent = left > 0
-          ? 'Show ' + Math.min(CHUNK, left) + ' more of ' + left + ' remaining'
-          : '';
+        moreBtn.textContent = left > 0 ? 'Show ' + Math.min(CHUNK, left) + ' more' : '';
+        if (moreHint) {
+          moreHint.hidden = left <= 0;
+          moreHint.textContent = shown.toLocaleString() + ' of ' +
+            filtered.length.toLocaleString() + ' shown';
+        }
       }
     }
 
