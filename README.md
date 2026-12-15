@@ -4,28 +4,43 @@ Monthly current-affairs compilations for UPSC Civil Services preparation, publis
 
 **Live site:** <https://chinmayapatro456.github.io/current-affairs/>
 
-This is the current-affairs companion to my main study desk at <https://chinmayapatro456.github.io/ias/>. The desk covers the exam itself — syllabus, Mains and Optional PYQs, Prelims and CSAT practice, the atlas and the policy blog. This repository holds the daily reading: eight pages, one per source I actually read, compiled month by month.
+This is the current-affairs companion to my main study desk at <https://chinmayapatro456.github.io/ias/>. The desk covers the exam itself — syllabus, Mains and Optional PYQs, Prelims and CSAT practice, the atlas and the policy blog. This repository holds the daily reading: eight pages, one per source I actually read.
 
-## Pages
+## What is live
 
-| Page | Folder | What it holds |
-| --- | --- | --- |
-| **TH Science** | `th-science/` | Science and technology stories from The Hindu, sorted by theme — space, health, energy, computing, defence research — with the concept behind the story written out |
-| **TH Explained** | `th-explained/` | The Hindu's explainer pieces, condensed to what an answer needs: the event, the background, the debate, the way it can be asked |
-| **IE Explained** | `ie-explained/` | The Indian Express Explained section, same treatment — the explainers that carry a static-syllabus hook are flagged as such |
-| **IE Essentials** | `ie-essentials/` | The Indian Express UPSC Essentials feed — daily current-affairs notes, Knowledge Nuggets, weekly pointers and Mains answer practice, compiled weekly |
-| **PIB Backgrounders** | `pib-backgrounders/` | Press Information Bureau Backgrounders, summarised one by one with the launch date, nodal ministry, outlay, targets and the GS paper each belongs to |
-| **Vajiram CA** | `vajiram-ca/` | Vajiram & Ravi's current-affairs material, reorganised by GS paper rather than by date, so a month can be revised paper by paper |
-| **Insights CA** | `insights-ca/` | INSIGHTS IAS current-affairs notes, kept close to the source order with the static link added under each item |
-| **Key Words List** | `key-words/` | A running glossary — the terms, reports, indices, schemes and doctrines that keep reappearing across sources, each with a one-line definition, the month it surfaced and the paper it belongs to |
+**674 entries**, June–November 2026, across four of the eight pages.
 
-Every item names where it came from and links to it. The compilation is a map to the source, not a replacement for it.
+| Page | Entries | Period | Source |
+| --- | --- | --- | --- |
+| **TH Science** | — | not yet compiled | The Hindu |
+| **TH Explained** | 89 | May–November 2026 | The Hindu |
+| **IE Explained** | 102 | May–November 2026 | The Indian Express |
+| **IE Essentials** | — | not yet compiled | The Indian Express |
+| **PIB Backgrounders** | 300 | June–November 2026 | Press Information Bureau |
+| **Vajiram CA** | 183 | June–November 2026 | Vajiram & Ravi |
+| **Insights CA** | — | not yet compiled | INSIGHTS IAS |
+| **Key Words List** | — | not yet compiled | All sources |
+
+The four pages without material keep their place in the set and say so plainly on the page, rather than shipping an empty shell that looks broken.
+
+## What each page holds
+
+- **TH Science** — Science and technology from The Hindu, sorted by theme, with the concept behind the story written out.
+- **TH Explained** — The Hindu's explainers and context pieces: the event, the background, the debate and the way it can be asked. This page also carries a **Recurring themes** block — the seven threads that surface across the months (AI disruption, Census 2027, West Asia, China, exam reforms, climate and energy, judicial propriety) with the articles that carried them.
+- **IE Explained** — The Indian Express Explained section, date-wise, with each piece's core takeaways kept and approximate dates marked.
+- **IE Essentials** — The Indian Express UPSC Essentials feed — daily notes, Knowledge Nuggets, weekly pointers and Mains answer practice.
+- **PIB Backgrounders** — Press Information Bureau Backgrounders, one row each, filterable by content type (backgrounder note, factsheet, feature, FAQ).
+- **Vajiram CA** — Vajiram & Ravi's daily Mains current-affairs pages, one row per day, opening the source page for that date.
+- **Insights CA** — INSIGHTS IAS current-affairs notes.
+- **Key Words List** — A running glossary of the terms, reports, indices, schemes and doctrines that keep reappearing.
+
+Every entry names its source and links to it. Nothing here replaces the original.
 
 ## Repository layout
 
 ```
 current-affairs/
-├── index.html                  landing page — the eight pages, plus the latest items across all of them
+├── index.html                  landing — latest across sources, then the eight pages
 ├── th-science/index.html
 ├── th-explained/index.html
 ├── ie-explained/index.html
@@ -35,34 +50,54 @@ current-affairs/
 ├── insights-ca/index.html
 ├── key-words/index.html
 ├── assets/
-│   ├── css/site.css
-│   ├── js/site.js
-│   ├── fonts/
-│   └── img/
+│   ├── css/site.css            one stylesheet for every page
+│   ├── js/site.js              the list renderer (search, month and subject filters)
+│   └── img/favicon.svg
 ├── data/
-│   ├── ca-index.js             window.CA_INDEX — page list, counts, latest date
-│   ├── th-science.js           window.CA_TH_SCIENCE
-│   ├── th-explained.js         window.CA_TH_EXPLAINED
-│   ├── ie-explained.js         window.CA_IE_EXPLAINED
-│   ├── ie-essentials.js        window.CA_IE_ESSENTIALS
-│   ├── pib-backgrounders.js    window.CA_PIB
-│   ├── vajiram-ca.js           window.CA_VAJIRAM
-│   ├── insights-ca.js          window.CA_INSIGHTS
-│   └── key-words.js            window.KEY_WORDS
+│   ├── ca-index.js             window.CA_INDEX — counts, months, latest date per page
+│   ├── th-science.js           window.CA_DATA['th-science']
+│   ├── th-explained.js         window.CA_DATA['th-explained']
+│   ├── ie-explained.js         window.CA_DATA['ie-explained']
+│   ├── ie-essentials.js        window.CA_DATA['ie-essentials']
+│   ├── pib-backgrounders.js    window.CA_DATA['pib-backgrounders']
+│   ├── vajiram-ca.js           window.CA_DATA['vajiram-ca']
+│   ├── insights-ca.js          window.CA_DATA['insights-ca']
+│   └── key-words.js            window.CA_DATA['key-words']
 ├── 404.html
 └── README.md
 ```
 
-Content lives in `/data/` as plain browser globals, the same pattern as the main desk, so adding a month means editing one data file per page and letting the page rebuild itself.
+## How the pages work
 
-Each entry carries `date`, `title`, `subject`, `summary`, `angle` (the exam use) and `source` (outlet plus link). Key Words entries carry `term`, `definition`, `subject` and the `month` they first appeared in.
+Every page is the same shell. `index.html` declares itself with `<body data-page="pib-backgrounders">`, loads that page's data file and `assets/js/site.js`, and the renderer draws the list from `window.CA_DATA['pib-backgrounders']`.
+
+Each entry is an object:
+
+```js
+{
+  title:     'Adi Karmayogi Abhiyan',
+  subject:   'Backgrounder note',      // drives the subject filter
+  summary:   'What the piece says, in the source's own terms.',
+  url:       'https://www.pib.gov.in/…',
+  date:      '2026-11-30',             // ISO, used for sorting
+  dateLabel: '30 November 2026',       // what the reader sees
+  month:     '2026-11'                 // drives the month filter and the dividers
+}
+```
+
+The renderer builds the month and subject menus from the data itself, so a filter never offers a choice that returns nothing — and a filter with only one option is hidden rather than shown useless. Entries are grouped under month headings, searchable across title, summary and tags, and `/` focuses the search box.
 
 ## Adding a month
 
-1. Append the month's items to the data file for each page that has them — `data/th-science.js`, `data/pib-backgrounders.js` and so on. Nothing else on the page needs touching.
-2. Add any new terms to `data/key-words.js`, alphabetically, with the month they surfaced.
-3. Update `window.CA_INDEX` with the new counts and latest date so the landing page and the month filter stay right.
-4. Bump the `?v=<stamp>` query on the stylesheet and script tags so returning visitors do not get a cached copy.
+1. Append the month's entries to `data/<page>.js` for each page that has new material.
+2. Update `window.CA_INDEX` in `data/ca-index.js` — counts, months and the latest date per page — so the landing page and the page headers stay right.
+3. If a page had no entries before, also delete its `.empty` block in `index.html` and restore the `.controls` + `#list` markup, then re-add the two `<script>` tags at the bottom. Four pages are waiting on this.
+4. Bump the cache stamp on every page after changing data, CSS or JS:
+
+   ```bash
+   grep -rl 'v=20261215a' --include='*.html' . | xargs sed -i 's/v=20261215a/v=20270101a/g'
+   ```
+
 5. Commit and push to `main`. Pages redeploys in a minute or two.
 
 ## Local preview
@@ -77,30 +112,19 @@ Then open <http://localhost:8000/>.
 
 ## Deployment
 
-- **GitHub Pages**, from the `main` branch, repository root, no build step, no backend.
+- **GitHub Pages**, from the `main` branch, repository root, no build step, no backend. The data files are plain JavaScript, so nothing is compiled.
 - Pushing to `main` redeploys within a minute or two.
-- `404.html` is served for any missing path; its links are rewritten at runtime so they keep working from deep URLs.
-- Plain HTML, CSS and vanilla JavaScript. No frameworks, no bundler, no third-party requests — fonts are self-hosted.
-
-## Linking to the main desk
-
-The main study desk treats its outbound sections as hand-off pages: `map/`, `math/`, `policy-blog/` and `notes/` each open a small page that redirects to the sibling site, with a manual button and a way back for the case where a browser blocks the redirect. Current affairs joins that set.
-
-To wire it up, in the `ias` repository:
-
-1. Add `current-affairs/index.html` as a hand-off page, following the existing four.
-2. Add a **Current Affairs** entry to the nav, the mobile drawer and the footer.
-3. Point it at <https://chinmayapatro456.github.io/current-affairs/>.
-
-In this repository, every page links back to the desk at <https://chinmayapatro456.github.io/ias/> in the header and the footer, so the two sites stay one workspace.
+- `404.html` is written and committed, but `custom_404` is still off for this Pages site — turn it on under Settings → Pages, or GitHub serves its own default page instead.
+- Plain HTML, CSS and vanilla JavaScript. No frameworks, no bundler, no third-party requests — no external fonts, no analytics, no CDN.
+- Light and dark follow `prefers-color-scheme`; the stylesheet also carries a print rule that drops the chrome and keeps the entries.
 
 ## Sources and fair use
 
-- **The Hindu** — Science and Explained articles; each item links to the original.
-- **The Indian Express** — Explained and the UPSC Essentials feed. Several of these are behind the Express UPSC subscription; the compilation links to them rather than reproducing them.
-- **Press Information Bureau** — Backgrounders are government releases, so they are quoted as the primary source and treated as the authority on dates, outlays and ministry names.
-- **Vajiram & Ravi** and **INSIGHTS IAS** — coaching material, credited and linked; the compilation regroups it for revision and does not present it as mine.
-- Figures, scheme names and article numbers are checked against the primary document — the PIB release, the bill, the judgment, the survey — before they go into an answer. Where a source and the primary document disagree, the primary document wins and the discrepancy is noted.
+- **The Hindu** — Science and Explained pieces; every entry links to the original.
+- **The Indian Express** — Explained and the UPSC Essentials feed. Several of these sit behind the Express UPSC subscription, so the compilation links to them rather than reproducing them.
+- **Press Information Bureau** — Backgrounders are government releases and are treated as the primary source on dates, outlays and ministry names.
+- **Vajiram & Ravi** and **INSIGHTS IAS** — coaching material, credited and linked. The Vajiram page is an index of that day's source pages; the article titles live on Vajiram's site, not here.
+- Figures, scheme names and article numbers get checked against the primary document — the PIB release, the bill, the judgment, the survey — before they go into an answer.
 - I am not affiliated with UPSC, The Hindu, The Indian Express, PIB, Vajiram & Ravi or INSIGHTS IAS. This is a personal study record, published in case it saves someone else the compilation time.
 
 ## Related repositories
