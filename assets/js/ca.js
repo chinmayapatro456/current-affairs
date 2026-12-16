@@ -128,21 +128,30 @@
       shown = reset ? Math.min(filtered.length, CHUNK)
                     : Math.min(filtered.length, shown + CHUNK);
 
-      var html = '', lastGroup = null;
+      var html = '', lastGroup = null, inGroup = false;
       var groupByMonth = !!filtered.length && !!filtered[0].month;
       var m = monthSel ? monthSel.value : '';
       var s = subjSel ? subjSel.value : '';
+      var skipDivider = (groupByMonth && m) || (!groupByMonth && s);
 
       for (var i = 0; i < shown; i++) {
         var r = filtered[i];
         var g = groupKey(r);
-        var skipDivider = (groupByMonth && m) || (!groupByMonth && s);
-        if (!skipDivider && g !== lastGroup) {
+        // Every run of entries is wrapped in a group: the header (when one is
+        // shown) spans the full width, and the entries inside it lay out in
+        // columns on a wide screen and in one column on a phone.
+        var startsGroup = skipDivider ? i === 0 : g !== lastGroup;
+        if (startsGroup) {
+          if (inGroup) html += '</div></section>';
+          inGroup = true;
           lastGroup = g;
-          html += '<h2 class="ca-month">' + esc(groupLabel(r)) + '</h2>';
+          html += '<section class="ca-group">' +
+            (skipDivider ? '' : '<h2 class="ca-month">' + esc(groupLabel(r)) + '</h2>') +
+            '<div class="ca-group-body">';
         }
         html += itemHTML(r, showSubject);
       }
+      if (inGroup) html += '</div></section>';
       list.innerHTML = html || '<p class="ca-summary" style="padding:1.5rem">Nothing matches ' +
         'that filter. Clear the search box or pick another subject.</p>';
 
