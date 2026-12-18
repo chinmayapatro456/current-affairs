@@ -8,7 +8,7 @@ This is the current-affairs companion to my main study desk at <https://chinmaya
 
 ## What is live
 
-**6,828 entries**, January–December 2026, across nine pages.
+**6,864 entries**, January–December 2026, across nine pages.
 
 | Page | Entries | Period | Source |
 | --- | --- | --- | --- |
@@ -16,7 +16,7 @@ This is the current-affairs companion to my main study desk at <https://chinmaya
 | **TH Explained** | 89 | May–November 2026 | The Hindu |
 | **IE Explained** | 102 | May–November 2026 | The Indian Express |
 | **IE Essentials** | 92 | May–November 2026, 53 month-only | The Indian Express |
-| **PIB Backgrounders** | 300 | June–November 2026 | Press Information Bureau |
+| **PIB Backgrounders** | 336 | June–December 2026 | Press Information Bureau |
 | **Vajiram CA** | 712 | June–November 2026 | Vajiram & Ravi |
 | **Insights CA** | 443 | June–November 2026 | INSIGHTS IAS |
 | **Drishti CA** | 341 | June–December 2026 | Drishti IAS |
