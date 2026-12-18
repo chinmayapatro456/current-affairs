@@ -33,7 +33,7 @@ Nine of the eleven pages carry material; TH Editorials and IE Editorials are wir
 - **PIB Backgrounders** — Press Information Bureau Backgrounders, one row each, filterable by content type (backgrounder note, factsheet, feature, FAQ).
 - **Vajiram CA** — Vajiram & Ravi's daily Mains current-affairs pages, one row per day, opening the source page for that date.
 - **Insights CA** — Both INSIGHTS IAS feeds in one list: the daily current-affairs page and the day's editorials. The two arrived as separate workbooks and are merged here, de-duplicated by URL, with a filter to read one kind or the other.
-- **Drishti CA** — Drishti IAS's daily news analysis, one row per day from 1 June to 30 November 2026, with that day's topics listed in the summary and a Google search for the day behind each row.
+- **Drishti CA** — Drishti IAS's daily news analysis, one row per day from 1 June to 30 November 2026, with that day's topics listed in the summary and Drishti's own page for that day behind each row.
 - **Key Words List** — Every current-affairs topic of May–October 2026 as one A–Z index: 4,637 topics across eleven subjects, each opening a Google search for the term. **Species** is one of those subjects — 239 plants and animals lifted out of Environment & Ecology into a subject of their own, so the flora and fauna can be filtered in one move. Grouped by subject, searchable, and dense enough to scan a hundred at a time.
 
 Every entry names its source and links to it. Nothing here replaces the original.
@@ -153,7 +153,7 @@ INSIGHTS IAS lists carry no headline, only a link, so the titles on that page ar
 
 Drishti IAS's daily news analysis arrived as a 183-day master workbook rather than as dated pages: 1,190 topics, each with a category, a GS paper and a prelims-and-mains focus, spread across 1 June–30 November 2026. The page keeps the workbook's grain of a day and folds the topics into it, so a row is one day's analysis with its topic list in the summary — **155 rows**, because 28 of the 183 days carried no topic in the workbook, 26 of them Sundays (Drishti publishes no analysis that day) plus one Saturday and one Friday. Each row's tag counts its topics, and the month filter does the narrowing; with a single subject value the subject filter drops out on its own.
 
-Drishti publishes no stable per-article address, so every row opens a Google search for that day's analysis on Drishti IAS — `data-link="google"` on the body, the same mechanism the Key Words page uses. No URL pattern was invented, and the page's canonical link, which pointed at `th-science/` while the page was empty, now points at itself.
+Every row links straight to Drishti's own news-analysis page for its date — `https://www.drishtiias.com/current-affairs-news-analysis-editorials/news-analysis/<d>-<m>-<yyyy>`, the 155 addresses the workbook supplied, one per day and no two the same. Drishti files a day's articles under that one date page rather than giving each topic its own stable address, so the row's title opens the day the topic appeared on. The Google search the page used while it was empty is gone, and the canonical link, which pointed at `th-science/`, now points at the page itself.
 
 ## Repository layout
 
