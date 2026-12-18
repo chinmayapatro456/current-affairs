@@ -280,14 +280,36 @@
      outside, when focus leaves the cluster, and when the pointer leaves on a
      wide screen. Hover opens it there; a keyboard activation (detail 0)
      toggles, so Enter and Space behave the way a menu button should.
+
+     Leaving the cluster only *schedules* a close: the pointer has to travel
+     from the button down into the panel, and any slop on that diagonal used
+     to shut the menu before it could be clicked. The timer is cancelled as
+     soon as the pointer comes back, so the menu behaves like a normal menu.
      --------------------------------------------------------------------- */
   function initNavClusters() {
     var clusters = document.querySelectorAll('.nav-cluster');
     if (!clusters.length) return;
 
     var wide = window.matchMedia('(min-width: 1240px)');
+    var CLOSE_DELAY = 260;
+
+    function cancelClose(cluster) {
+      if (cluster._closeTimer) {
+        clearTimeout(cluster._closeTimer);
+        cluster._closeTimer = null;
+      }
+    }
+
+    function scheduleClose(cluster) {
+      cancelClose(cluster);
+      cluster._closeTimer = setTimeout(function () {
+        cluster._closeTimer = null;
+        close(cluster);
+      }, CLOSE_DELAY);
+    }
 
     function close(cluster) {
+      cancelClose(cluster);
       var btn = cluster.querySelector('.nav-cluster-btn');
       var menu = cluster.querySelector('.nav-menu');
       if (!btn || !menu) return;
@@ -313,6 +335,7 @@
       }
 
       btn.addEventListener('click', function (event) {
+        cancelClose(cluster);
         /* detail 0 is a keyboard activation (Enter / Space) */
         if (event.detail === 0 || !wide.matches) {
           if (menu.hidden) open(); else close(cluster);
@@ -330,11 +353,12 @@
       });
 
       cluster.addEventListener('mouseenter', function () {
+        cancelClose(cluster);
         if (wide.matches) open();
       });
 
       cluster.addEventListener('mouseleave', function () {
-        if (wide.matches) close(cluster);
+        if (wide.matches) scheduleClose(cluster);
       });
 
       cluster.addEventListener('focusout', function (event) {

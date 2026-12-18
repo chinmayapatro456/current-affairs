@@ -1009,6 +1009,18 @@ body.site-search-open {
   display: none;
 }
 
+/* Transparent strip across the 4px gap between the button and the panel.
+   Without it the pointer leaves the cluster on the way down, which used to
+   close the menu before a link could be clicked. */
+.nav-menu::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -8px;
+  height: 8px;
+}
+
 .nav-menu-link {
   display: block;
   padding: 0.5rem 0.7rem;
