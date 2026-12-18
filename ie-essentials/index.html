@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="The Indian Express UPSC Essentials feed — daily current-affairs notes, Knowledge Nuggets, weekly pointers and Mains answer practice.">
+  <meta name="description" content="The Indian Express UPSC Essentials issue, May–November 2026 — Cover Stories, Express Edge columns, Ethics Simplified case studies, Prelims tidbits and Practice Quizzes, month by month.">
   <title>IE Essentials — Current Affairs</title>
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
   <link rel="canonical" href="https://chinmayapatro456.github.io/current-affairs/ie-essentials/">
@@ -125,18 +125,33 @@
       <div class="container">
         <p class="eyebrow">Compilation</p>
         <h1>IE Essentials</h1>
-        <p class="lead">The Indian Express UPSC Essentials feed — daily current-affairs notes, Knowledge Nuggets, weekly pointers and Mains answer practice.</p>
-        <div class="ca-meta"><span class="tag tag--accent">0 entries</span><span class="tag">Not yet compiled</span><span class="tag">Source: The Indian Express</span></div>
+        <p class="lead">The Indian Express UPSC Essentials issue, May–November 2026 — Cover Stories, Express Edge columns, Ethics Simplified case studies, Prelims tidbits and Practice Quizzes, month by month.</p>
+        <div class="ca-meta"><span class="tag tag--accent">92 entries</span><span class="tag">May 2026 – November 2026</span><span class="tag">Source: The Indian Express</span></div>
+        <div class="notice ca-note">Every one of the 92 entries opens a Google search that pairs the headline with <strong>The Indian Express</strong>, so the piece surfaces on indianexpress.com at the top of the results. Several sit behind the Express UPSC subscription — this page points at them and never reproduces them.</div>
       </div>
     </section>
 
+  <div class="ca-filterbar">
+    <div class="container filterbar-row">
+      <label class="sr-only" for="q">Search this page</label>
+      <input class="input" type="search" id="q" placeholder="Search titles and notes" autocomplete="off">
+      <label class="sr-only" for="month">Filter by month</label>
+      <select class="select" id="month"><option value="">All months</option></select>
+      <label class="sr-only" for="subject">Filter by subject</label>
+      <select class="select" id="subject"><option value="">All subjects</option></select>
+      <span class="filterbar-spacer"></span>
+      <p class="filterbar-count" id="count">92 entries</p>
+    </div>
+  </div>
+
   <div class="container">
-    <div class="section">
-      <div class="empty-state">
-        <h3>Not yet compiled</h3>
-        <p>The UPSC Essentials feed is being compiled from December 2026 onward. The Indian Express Explained pieces already collected are on the IE Explained page.</p>
-        <p class="ca-empty-link"><a class="btn btn-secondary btn-sm" href="../index.html">See what is live</a></p>
-      </div>
+    <div class="ca-list" id="list">
+      <noscript><p class="ca-summary" style="padding:1.5rem">This list is drawn with JavaScript.
+      The 92 entries live in <code>data/ie-essentials.js</code>.</p></noscript>
+    </div>
+    <div class="ca-more">
+      <p class="ca-more-hint" id="more-hint"></p>
+      <button type="button" class="btn btn-secondary ca-more-btn" id="more" hidden></button>
     </div>
   </div>
 
@@ -174,6 +189,7 @@
   <script src="../assets/js/nav.js?v=20261215o" defer></script>
   <script src="../assets/js/search.js?v=20261215p" defer></script>
   <script src="../assets/js/motion.js?v=20261215o" defer></script>
+  <script src="../data/ie-essentials.js?v=20261218a" defer></script>
   <script src="../assets/js/ca.js?v=20261216a" defer></script>
 </body>
 </html>
