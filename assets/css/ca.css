@@ -944,3 +944,188 @@ body.site-search-open {
     transition: none !important;
   }
 }
+
+
+/* ==========================================================================
+   Publisher clusters
+   The link strip carries five clusters instead of nine flat links. A cluster
+   with one page (PIB, Key Words) stays a plain link; a cluster with more
+   opens a menu of its sections. The drawer repeats the same grouping.
+   ========================================================================== */
+.nav-cluster {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.nav-cluster-btn {
+  gap: 0.35rem;
+  background-color: transparent;
+  border: 0;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.nav-cluster-btn.is-active {
+  background-color: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.nav-cluster-btn[aria-expanded="true"] {
+  background-color: var(--bg-subtle);
+  color: var(--ink-primary);
+}
+
+.nav-cluster-chevron {
+  flex: none;
+  opacity: 0.55;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.nav-cluster-btn[aria-expanded="true"] .nav-cluster-chevron {
+  transform: rotate(180deg);
+}
+
+.nav-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 70;
+  min-width: 12.5rem;
+  margin: 0;
+  padding: 0.4rem;
+  list-style: none;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 12px 32px rgba(20, 20, 19, 0.12);
+}
+
+.nav-menu[hidden] {
+  display: none;
+}
+
+.nav-menu-link {
+  display: block;
+  padding: 0.5rem 0.7rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ink-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav-menu-link:hover {
+  background-color: var(--bg-subtle);
+  color: var(--ink-primary);
+}
+
+.nav-menu-link[aria-current="page"] {
+  background-color: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+/* Drawer: a quiet group label over its sections. */
+.nav-drawer-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+}
+
+.nav-drawer-group-label {
+  margin: 0;
+  padding: 0.25rem 1rem 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.nav-drawer-sub {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Landing page: one block per cluster, its pages on the grid inside. */
+.ca-cluster {
+  padding: var(--space-6) 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.ca-cluster:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.ca-cluster-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-4);
+}
+
+.ca-cluster-head h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.ca-cluster-head p {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* A page with no rows yet: the list area says so instead of staying blank. */
+.ca-empty {
+  max-width: 42rem;
+  padding: var(--space-8) var(--space-6) var(--space-10);
+}
+
+.ca-empty-title {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.ca-empty-text {
+  margin: 0 0 var(--space-3);
+  color: var(--ink-muted);
+}
+
+.ca-empty-hint {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.ca-empty code {
+  font-family: var(--font-mono);
+  text-transform: none;
+  letter-spacing: 0;
+}

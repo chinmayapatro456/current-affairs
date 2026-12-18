@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="assets/css/fonts.css?v=20261215o">
   <link rel="stylesheet" href="assets/css/tokens.css?v=20261215o">
   <link rel="stylesheet" href="assets/css/base.css?v=20261215o">
-  <link rel="stylesheet" href="assets/css/ca.css?v=20261216a">
+  <link rel="stylesheet" href="assets/css/ca.css?v=20261218a">
   <link rel="stylesheet" href="assets/css/print.css?v=20261215o" media="print">
 </head>
 <body class="page-ca" data-page="">
@@ -55,15 +55,42 @@
       </a>
 
       <nav aria-label="Primary navigation">
-        <ul class="nav-links">
+                <ul class="nav-links">
           <li><a class="nav-link" href="index.html" aria-current="page">Home</a></li>
-          <li><a class="nav-link" href="th-science/">TH Science</a></li>
-          <li><a class="nav-link" href="th-explained/">TH Explained</a></li>
-          <li><a class="nav-link" href="ie-explained/">IE Explained</a></li>
-          <li><a class="nav-link" href="ie-essentials/">IE Essentials</a></li>
+          <li class="nav-cluster">
+            <button type="button" class="nav-link nav-cluster-btn" aria-expanded="false" aria-controls="nav-menu-th">
+              <span>The Hindu</span>
+              <svg class="nav-cluster-chevron" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <ul class="nav-menu" id="nav-menu-th" hidden>
+              <li><a class="nav-menu-link" href="th-editorials/">Editorials</a></li>
+              <li><a class="nav-menu-link" href="th-science/">Science</a></li>
+              <li><a class="nav-menu-link" href="th-explained/">Explained</a></li>
+            </ul>
+          </li>
+          <li class="nav-cluster">
+            <button type="button" class="nav-link nav-cluster-btn" aria-expanded="false" aria-controls="nav-menu-ie">
+              <span>Indian Express</span>
+              <svg class="nav-cluster-chevron" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <ul class="nav-menu" id="nav-menu-ie" hidden>
+              <li><a class="nav-menu-link" href="ie-editorials/">Editorials</a></li>
+              <li><a class="nav-menu-link" href="ie-explained/">Explained</a></li>
+              <li><a class="nav-menu-link" href="ie-essentials/">Essentials</a></li>
+            </ul>
+          </li>
           <li><a class="nav-link" href="pib-backgrounders/">PIB</a></li>
-          <li><a class="nav-link" href="vajiram-ca/">Vajiram</a></li>
-          <li><a class="nav-link" href="insights-ca/">Insights</a></li>
+          <li class="nav-cluster">
+            <button type="button" class="nav-link nav-cluster-btn" aria-expanded="false" aria-controls="nav-menu-coaching">
+              <span>Coaching</span>
+              <svg class="nav-cluster-chevron" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <ul class="nav-menu" id="nav-menu-coaching" hidden>
+              <li><a class="nav-menu-link" href="vajiram-ca/">Vajiram</a></li>
+              <li><a class="nav-menu-link" href="insights-ca/">Insights</a></li>
+              <li><a class="nav-menu-link" href="drishti-ca/">Drishti</a></li>
+            </ul>
+          </li>
           <li><a class="nav-link" href="key-words/">Key Words</a></li>
         </ul>
       </nav>
@@ -107,16 +134,34 @@
         </svg>
       </button>
     </div>
-    <ul class="nav-drawer-list">
+        <ul class="nav-drawer-list">
       <li><a class="nav-link" href="index.html" aria-current="page">Home</a></li>
-          <li><a class="nav-link" href="th-science/">TH Science</a></li>
-          <li><a class="nav-link" href="th-explained/">TH Explained</a></li>
-          <li><a class="nav-link" href="ie-explained/">IE Explained</a></li>
-          <li><a class="nav-link" href="ie-essentials/">IE Essentials</a></li>
-          <li><a class="nav-link" href="pib-backgrounders/">PIB</a></li>
+      <li class="nav-drawer-group">
+        <p class="nav-drawer-group-label">The Hindu</p>
+        <ul class="nav-drawer-sub">
+          <li><a class="nav-link" href="th-editorials/">Editorials</a></li>
+          <li><a class="nav-link" href="th-science/">Science</a></li>
+          <li><a class="nav-link" href="th-explained/">Explained</a></li>
+        </ul>
+      </li>
+      <li class="nav-drawer-group">
+        <p class="nav-drawer-group-label">Indian Express</p>
+        <ul class="nav-drawer-sub">
+          <li><a class="nav-link" href="ie-editorials/">Editorials</a></li>
+          <li><a class="nav-link" href="ie-explained/">Explained</a></li>
+          <li><a class="nav-link" href="ie-essentials/">Essentials</a></li>
+        </ul>
+      </li>
+      <li><a class="nav-link" href="pib-backgrounders/">PIB</a></li>
+      <li class="nav-drawer-group">
+        <p class="nav-drawer-group-label">Coaching</p>
+        <ul class="nav-drawer-sub">
           <li><a class="nav-link" href="vajiram-ca/">Vajiram</a></li>
           <li><a class="nav-link" href="insights-ca/">Insights</a></li>
-          <li><a class="nav-link" href="key-words/">Key Words</a></li>
+          <li><a class="nav-link" href="drishti-ca/">Drishti</a></li>
+        </ul>
+      </li>
+      <li><a class="nav-link" href="key-words/">Key Words</a></li>
     </ul>
   </nav>
 
@@ -126,13 +171,14 @@
         <p class="eyebrow">Public study desk</p>
         <h1>Current affairs, <span class="accent">kept by source</span></h1>
         <p class="lead">
-          Eight pages, one per source I read: The Hindu, The Indian Express, the Press Information
-          Bureau, Vajiram &amp; Ravi, INSIGHTS IAS, and a glossary that accumulates the terms which
-          keep coming back — species among them. Every entry names where it came from and links to it.
+          Eleven pages in five clusters: The Hindu, The Indian Express, the Press Information Bureau,
+          the coaching sites (Vajiram &amp; Ravi, INSIGHTS IAS, Drishti IAS) and the Key Words glossary
+          that accumulates the terms which keep coming back — species among them. Every entry names
+          where it came from and links to it. Three of the pages are wired and waiting for their first rows.
         </p>
         <div class="ca-meta">
           <span class="tag tag--accent">5,958 entries</span>
-          <span class="tag">8 of 8 pages live</span>
+          <span class="tag">8 of 11 pages live</span>
           <span class="tag">Updated 18 December 2026</span>
         </div>
       </div>
@@ -226,50 +272,108 @@
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">The set</p>
-          <h2>Eight pages</h2>
-          <p class="lead">Each page holds one source's material, month by month.</p>
+          <h2>Eleven pages, five clusters</h2>
+          <p class="lead">One cluster per publisher; one page per section I read. Three pages are dashed — wired, empty, waiting for their first rows.</p>
         </div>
-        <div class="ca-grid">
-      <a class="card card--interactive ca-card" href="th-science/">
-        <h3>TH Science</h3>
-        <p>The Hindu’s science pages — features, Snapshots, the Science Quiz and Science Policy — across nine themes, with the core of each piece kept.</p>
-        <span class="ca-card-stat"><strong>112</strong> entries · January 2026 – December 2026</span>
-      </a>
-      <a class="card card--interactive ca-card" href="th-explained/">
-        <h3>TH Explained</h3>
-        <p>The Hindu’s explainers and context pieces, condensed to what an answer needs: the event, the background, the debate and the way it can be asked.</p>
-        <span class="ca-card-stat"><strong>89</strong> entries · May 2026 – November 2026</span>
-      </a>
-      <a class="card card--interactive ca-card" href="ie-explained/">
-        <h3>IE Explained</h3>
-        <p>The Indian Express Explained section, date-wise, with each piece’s core takeaways kept and the approximate dates marked.</p>
-        <span class="ca-card-stat"><strong>102</strong> entries · May 2026 – November 2026</span>
-      </a>
-      <a class="card card--interactive ca-card" href="ie-essentials/">
-        <h3>IE Essentials</h3>
-        <p>The Indian Express UPSC Essentials issue, May–November 2026 — Cover Stories, Express Edge columns, Ethics Simplified case studies, Prelims tidbits and Practice Quizzes.</p>
-        <span class="ca-card-stat"><strong>92</strong> entries · May 2026 – November 2026</span>
-      </a>
-      <a class="card card--interactive ca-card" href="pib-backgrounders/">
-        <h3>PIB Backgrounders</h3>
-        <p>Press Information Bureau Backgrounders, one row each, with the date, the content type and the official link.</p>
-        <span class="ca-card-stat"><strong>300</strong> entries · June 2026 – November 2026</span>
-      </a>
-      <a class="card card--interactive ca-card" href="vajiram-ca/">
-        <h3>Vajiram CA</h3>
-        <p>Vajiram &amp; Ravi’s daily Mains current-affairs pages, one row per day, opening the source page for that date.</p>
-        <span class="ca-card-stat"><strong>183</strong> entries · June 2026 – November 2026</span>
-      </a>
-      <a class="card card--interactive ca-card" href="insights-ca/">
-        <h3>Insights CA</h3>
-        <p>Both INSIGHTS IAS feeds in one list — the daily current-affairs page and the day’s editorials, merged and de-duplicated.</p>
-        <span class="ca-card-stat"><strong>443</strong> entries · June 2026 – November 2026</span>
-      </a>
-      <a class="card card--interactive ca-card" href="key-words/">
-        <h3>Key Words List</h3>
-        <p>Every current-affairs topic of May–October 2026 in one A–Z index — 4,637 topics across eleven subjects, species among them, each opening a Google search for the term.</p>
-        <span class="ca-card-stat"><strong>4,637</strong> entries</span>
-      </a>
+
+        <div class="ca-cluster">
+          <div class="ca-cluster-head">
+            <h3>The Hindu</h3>
+            <p>3 pages · 201 entries</p>
+          </div>
+          <div class="ca-grid">
+            <a class="card card--interactive ca-card is-pending" href="th-editorials/">
+              <h3>TH Editorials</h3>
+              <p>The Hindu’s editorials and lead op-eds — the argument, the evidence behind it and the line a Mains answer can borrow.</p>
+              <span class="ca-card-stat"><strong>0</strong> entries · ready to fill</span>
+            </a>
+            <a class="card card--interactive ca-card" href="th-science/">
+              <h3>TH Science</h3>
+              <p>The Hindu’s science pages — features, Snapshots, the Science Quiz and Science Policy — across nine themes, with the core of each piece kept.</p>
+              <span class="ca-card-stat"><strong>112</strong> entries · January 2026 – December 2026</span>
+            </a>
+            <a class="card card--interactive ca-card" href="th-explained/">
+              <h3>TH Explained</h3>
+              <p>The Hindu’s explainers and context pieces, condensed to what an answer needs: the event, the background, the debate and the way it can be asked.</p>
+              <span class="ca-card-stat"><strong>89</strong> entries · May 2026 – November 2026</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="ca-cluster">
+          <div class="ca-cluster-head">
+            <h3>Indian Express</h3>
+            <p>3 pages · 194 entries</p>
+          </div>
+          <div class="ca-grid">
+            <a class="card card--interactive ca-card is-pending" href="ie-editorials/">
+              <h3>IE Editorials</h3>
+              <p>The Indian Express’s editorials — the paper’s own line on the day’s question, kept short enough to revise.</p>
+              <span class="ca-card-stat"><strong>0</strong> entries · ready to fill</span>
+            </a>
+            <a class="card card--interactive ca-card" href="ie-explained/">
+              <h3>IE Explained</h3>
+              <p>The Indian Express Explained section, date-wise, with each piece’s core takeaways kept and the approximate dates marked.</p>
+              <span class="ca-card-stat"><strong>102</strong> entries · May 2026 – November 2026</span>
+            </a>
+            <a class="card card--interactive ca-card" href="ie-essentials/">
+              <h3>IE Essentials</h3>
+              <p>The Indian Express UPSC Essentials issue, May–November 2026 — Cover Stories, Express Edge columns, Ethics Simplified case studies, Prelims tidbits and Practice Quizzes.</p>
+              <span class="ca-card-stat"><strong>92</strong> entries · May 2026 – November 2026</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="ca-cluster">
+          <div class="ca-cluster-head">
+            <h3>PIB</h3>
+            <p>1 page · 300 entries</p>
+          </div>
+          <div class="ca-grid">
+            <a class="card card--interactive ca-card" href="pib-backgrounders/">
+              <h3>PIB Backgrounders</h3>
+              <p>Press Information Bureau Backgrounders, one row each, with the date, the content type and the official link.</p>
+              <span class="ca-card-stat"><strong>300</strong> entries · June 2026 – November 2026</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="ca-cluster">
+          <div class="ca-cluster-head">
+            <h3>Coaching</h3>
+            <p>3 pages · 626 entries</p>
+          </div>
+          <div class="ca-grid">
+            <a class="card card--interactive ca-card" href="vajiram-ca/">
+              <h3>Vajiram CA</h3>
+              <p>Vajiram &amp; Ravi’s daily Mains current-affairs pages, one row per day, opening the source page for that date.</p>
+              <span class="ca-card-stat"><strong>183</strong> entries · June 2026 – November 2026</span>
+            </a>
+            <a class="card card--interactive ca-card" href="insights-ca/">
+              <h3>Insights CA</h3>
+              <p>Both INSIGHTS IAS feeds in one list — the daily current-affairs page and the day’s editorials, merged and de-duplicated.</p>
+              <span class="ca-card-stat"><strong>443</strong> entries · June 2026 – November 2026</span>
+            </a>
+            <a class="card card--interactive ca-card is-pending" href="drishti-ca/">
+              <h3>Drishti CA</h3>
+              <p>Drishti IAS’s daily current-affairs posts and its editorial analysis, one row per piece, opening the source page.</p>
+              <span class="ca-card-stat"><strong>0</strong> entries · ready to fill</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="ca-cluster">
+          <div class="ca-cluster-head">
+            <h3>Key Words</h3>
+            <p>1 page · 4,637 entries</p>
+          </div>
+          <div class="ca-grid">
+            <a class="card card--interactive ca-card" href="key-words/">
+              <h3>Key Words List</h3>
+              <p>Every current-affairs topic of May–October 2026 in one A–Z index — 4,637 topics across eleven subjects, species among them, each opening a Google search for the term.</p>
+              <span class="ca-card-stat"><strong>4,637</strong> entries · May 2026 – October 2026</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -279,23 +383,26 @@
     <div class="container footer-inner">
       <div class="footer-top">
         <span class="footer-brand">Chinmaya Patro · Current Affairs</span>
-        <ul class="footer-links">
+                <ul class="footer-links">
           <li><a href="index.html">Home</a></li>
+          <li><a href="th-editorials/">TH Editorials</a></li>
           <li><a href="th-science/">TH Science</a></li>
           <li><a href="th-explained/">TH Explained</a></li>
+          <li><a href="ie-editorials/">IE Editorials</a></li>
           <li><a href="ie-explained/">IE Explained</a></li>
           <li><a href="ie-essentials/">IE Essentials</a></li>
-          <li><a href="pib-backgrounders/">PIB</a></li>
+          <li><a href="pib-backgrounders/">PIB Backgrounders</a></li>
           <li><a href="vajiram-ca/">Vajiram</a></li>
           <li><a href="insights-ca/">Insights</a></li>
+          <li><a href="drishti-ca/">Drishti</a></li>
           <li><a href="key-words/">Key Words</a></li>
           <li><a href="https://chinmayapatro456.github.io/ias/">Study desk ↗</a></li>
         </ul>
       </div>
       <p class="footer-disclaimer">
         Personal current-affairs compilation for UPSC Civil Services preparation.
-        <strong>Not affiliated with UPSC</strong>, The Hindu, The Indian Express, PIB, Vajiram &amp; Ravi
-        or INSIGHTS IAS. Every entry names and links its source; nothing here replaces the original.
+        <strong>Not affiliated with UPSC</strong>, The Hindu, The Indian Express, PIB, Vajiram &amp; Ravi,
+        INSIGHTS IAS or Drishti IAS. Every entry names and links its source; nothing here replaces the original.
       </p>
       <p class="footer-credit">
         Type: Newsreader, Inter and JetBrains Mono, self-hosted. Same design system as the study desk.
@@ -304,9 +411,9 @@
   </footer>
 
   <script src="assets/js/theme.js?v=20261215o" defer></script>
-  <script src="assets/js/nav.js?v=20261215o" defer></script>
+  <script src="assets/js/nav.js?v=20261218a" defer></script>
   <script src="assets/js/search.js?v=20261215p" defer></script>
   <script src="assets/js/motion.js?v=20261215o" defer></script>
-  <script src="assets/js/ca.js?v=20261216a" defer></script>
+  <script src="assets/js/ca.js?v=20261218a" defer></script>
 </body>
 </html>

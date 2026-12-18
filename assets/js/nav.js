@@ -274,9 +274,83 @@
     syncTabs: function () {}
   };
 
+  /* ---------------------------------------------------------------------
+     1b. Publisher clusters in the link strip
+     A cluster button opens its menu. The menu closes on Escape, on a click
+     outside, when focus leaves the cluster, and when the pointer leaves on a
+     wide screen. Hover opens it there; a keyboard activation (detail 0)
+     toggles, so Enter and Space behave the way a menu button should.
+     --------------------------------------------------------------------- */
+  function initNavClusters() {
+    var clusters = document.querySelectorAll('.nav-cluster');
+    if (!clusters.length) return;
+
+    var wide = window.matchMedia('(min-width: 1240px)');
+
+    function close(cluster) {
+      var btn = cluster.querySelector('.nav-cluster-btn');
+      var menu = cluster.querySelector('.nav-menu');
+      if (!btn || !menu) return;
+      btn.setAttribute('aria-expanded', 'false');
+      menu.hidden = true;
+    }
+
+    function closeAll(except) {
+      Array.prototype.forEach.call(clusters, function (cluster) {
+        if (cluster !== except) close(cluster);
+      });
+    }
+
+    Array.prototype.forEach.call(clusters, function (cluster) {
+      var btn = cluster.querySelector('.nav-cluster-btn');
+      var menu = cluster.querySelector('.nav-menu');
+      if (!btn || !menu) return;
+
+      function open() {
+        closeAll(cluster);
+        menu.hidden = false;
+        btn.setAttribute('aria-expanded', 'true');
+      }
+
+      btn.addEventListener('click', function (event) {
+        /* detail 0 is a keyboard activation (Enter / Space) */
+        if (event.detail === 0 || !wide.matches) {
+          if (menu.hidden) open(); else close(cluster);
+        } else {
+          open();
+        }
+      });
+
+      cluster.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && !menu.hidden) {
+          event.stopPropagation();
+          close(cluster);
+          btn.focus();
+        }
+      });
+
+      cluster.addEventListener('mouseenter', function () {
+        if (wide.matches) open();
+      });
+
+      cluster.addEventListener('mouseleave', function () {
+        if (wide.matches) close(cluster);
+      });
+
+      cluster.addEventListener('focusout', function (event) {
+        if (event.relatedTarget && !cluster.contains(event.relatedTarget)) close(cluster);
+      });
+    });
+
+    document.addEventListener('click', function (event) {
+      if (!event.target.closest('.nav-cluster')) closeAll(null);
+    });
+  }
+
   function initAll() {
     try {
       initNav();
+      initNavClusters();
       initTabIndicators();
       initFilterDrawers();
       initDismissibles();

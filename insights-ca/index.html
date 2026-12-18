@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="../assets/css/fonts.css?v=20261215o">
   <link rel="stylesheet" href="../assets/css/tokens.css?v=20261215o">
   <link rel="stylesheet" href="../assets/css/base.css?v=20261215o">
-  <link rel="stylesheet" href="../assets/css/ca.css?v=20261216a">
+  <link rel="stylesheet" href="../assets/css/ca.css?v=20261218a">
   <link rel="stylesheet" href="../assets/css/print.css?v=20261215o" media="print">
 </head>
 <body class="page-ca" data-page="insights-ca">
@@ -55,15 +55,42 @@
       </a>
 
       <nav aria-label="Primary navigation">
-        <ul class="nav-links">
+                <ul class="nav-links">
           <li><a class="nav-link" href="../index.html">Home</a></li>
-          <li><a class="nav-link" href="../th-science/">TH Science</a></li>
-          <li><a class="nav-link" href="../th-explained/">TH Explained</a></li>
-          <li><a class="nav-link" href="../ie-explained/">IE Explained</a></li>
-          <li><a class="nav-link" href="../ie-essentials/">IE Essentials</a></li>
+          <li class="nav-cluster">
+            <button type="button" class="nav-link nav-cluster-btn" aria-expanded="false" aria-controls="nav-menu-th">
+              <span>The Hindu</span>
+              <svg class="nav-cluster-chevron" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <ul class="nav-menu" id="nav-menu-th" hidden>
+              <li><a class="nav-menu-link" href="../th-editorials/">Editorials</a></li>
+              <li><a class="nav-menu-link" href="../th-science/">Science</a></li>
+              <li><a class="nav-menu-link" href="../th-explained/">Explained</a></li>
+            </ul>
+          </li>
+          <li class="nav-cluster">
+            <button type="button" class="nav-link nav-cluster-btn" aria-expanded="false" aria-controls="nav-menu-ie">
+              <span>Indian Express</span>
+              <svg class="nav-cluster-chevron" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <ul class="nav-menu" id="nav-menu-ie" hidden>
+              <li><a class="nav-menu-link" href="../ie-editorials/">Editorials</a></li>
+              <li><a class="nav-menu-link" href="../ie-explained/">Explained</a></li>
+              <li><a class="nav-menu-link" href="../ie-essentials/">Essentials</a></li>
+            </ul>
+          </li>
           <li><a class="nav-link" href="../pib-backgrounders/">PIB</a></li>
-          <li><a class="nav-link" href="../vajiram-ca/">Vajiram</a></li>
-          <li><a class="nav-link" href="../insights-ca/" aria-current="page">Insights</a></li>
+          <li class="nav-cluster">
+            <button type="button" class="nav-link nav-cluster-btn is-active" aria-expanded="false" aria-controls="nav-menu-coaching">
+              <span>Coaching</span>
+              <svg class="nav-cluster-chevron" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <ul class="nav-menu" id="nav-menu-coaching" hidden>
+              <li><a class="nav-menu-link" href="../vajiram-ca/">Vajiram</a></li>
+              <li><a class="nav-menu-link" href="../insights-ca/" aria-current="page">Insights</a></li>
+              <li><a class="nav-menu-link" href="../drishti-ca/">Drishti</a></li>
+            </ul>
+          </li>
           <li><a class="nav-link" href="../key-words/">Key Words</a></li>
         </ul>
       </nav>
@@ -107,16 +134,34 @@
         </svg>
       </button>
     </div>
-    <ul class="nav-drawer-list">
+        <ul class="nav-drawer-list">
       <li><a class="nav-link" href="../index.html">Home</a></li>
-          <li><a class="nav-link" href="../th-science/">TH Science</a></li>
-          <li><a class="nav-link" href="../th-explained/">TH Explained</a></li>
-          <li><a class="nav-link" href="../ie-explained/">IE Explained</a></li>
-          <li><a class="nav-link" href="../ie-essentials/">IE Essentials</a></li>
-          <li><a class="nav-link" href="../pib-backgrounders/">PIB</a></li>
+      <li class="nav-drawer-group">
+        <p class="nav-drawer-group-label">The Hindu</p>
+        <ul class="nav-drawer-sub">
+          <li><a class="nav-link" href="../th-editorials/">Editorials</a></li>
+          <li><a class="nav-link" href="../th-science/">Science</a></li>
+          <li><a class="nav-link" href="../th-explained/">Explained</a></li>
+        </ul>
+      </li>
+      <li class="nav-drawer-group">
+        <p class="nav-drawer-group-label">Indian Express</p>
+        <ul class="nav-drawer-sub">
+          <li><a class="nav-link" href="../ie-editorials/">Editorials</a></li>
+          <li><a class="nav-link" href="../ie-explained/">Explained</a></li>
+          <li><a class="nav-link" href="../ie-essentials/">Essentials</a></li>
+        </ul>
+      </li>
+      <li><a class="nav-link" href="../pib-backgrounders/">PIB</a></li>
+      <li class="nav-drawer-group">
+        <p class="nav-drawer-group-label">Coaching</p>
+        <ul class="nav-drawer-sub">
           <li><a class="nav-link" href="../vajiram-ca/">Vajiram</a></li>
           <li><a class="nav-link" href="../insights-ca/" aria-current="page">Insights</a></li>
-          <li><a class="nav-link" href="../key-words/">Key Words</a></li>
+          <li><a class="nav-link" href="../drishti-ca/">Drishti</a></li>
+        </ul>
+      </li>
+      <li><a class="nav-link" href="../key-words/">Key Words</a></li>
     </ul>
   </nav>
 
@@ -161,23 +206,26 @@
     <div class="container footer-inner">
       <div class="footer-top">
         <span class="footer-brand">Chinmaya Patro · Current Affairs</span>
-        <ul class="footer-links">
+                <ul class="footer-links">
           <li><a href="../index.html">Home</a></li>
+          <li><a href="../th-editorials/">TH Editorials</a></li>
           <li><a href="../th-science/">TH Science</a></li>
           <li><a href="../th-explained/">TH Explained</a></li>
+          <li><a href="../ie-editorials/">IE Editorials</a></li>
           <li><a href="../ie-explained/">IE Explained</a></li>
           <li><a href="../ie-essentials/">IE Essentials</a></li>
-          <li><a href="../pib-backgrounders/">PIB</a></li>
+          <li><a href="../pib-backgrounders/">PIB Backgrounders</a></li>
           <li><a href="../vajiram-ca/">Vajiram</a></li>
           <li><a href="../insights-ca/">Insights</a></li>
+          <li><a href="../drishti-ca/">Drishti</a></li>
           <li><a href="../key-words/">Key Words</a></li>
           <li><a href="https://chinmayapatro456.github.io/ias/">Study desk ↗</a></li>
         </ul>
       </div>
       <p class="footer-disclaimer">
         Personal current-affairs compilation for UPSC Civil Services preparation.
-        <strong>Not affiliated with UPSC</strong>, The Hindu, The Indian Express, PIB, Vajiram &amp; Ravi
-        or INSIGHTS IAS. Every entry names and links its source; nothing here replaces the original.
+        <strong>Not affiliated with UPSC</strong>, The Hindu, The Indian Express, PIB, Vajiram &amp; Ravi,
+        INSIGHTS IAS or Drishti IAS. Every entry names and links its source; nothing here replaces the original.
       </p>
       <p class="footer-credit">
         Type: Newsreader, Inter and JetBrains Mono, self-hosted. Same design system as the study desk.
@@ -186,10 +234,10 @@
   </footer>
 
   <script src="../assets/js/theme.js?v=20261215o" defer></script>
-  <script src="../assets/js/nav.js?v=20261215o" defer></script>
+  <script src="../assets/js/nav.js?v=20261218a" defer></script>
   <script src="../assets/js/search.js?v=20261215p" defer></script>
   <script src="../assets/js/motion.js?v=20261215o" defer></script>
   <script src="../data/insights-ca.js?v=20261216a" defer></script>
-  <script src="../assets/js/ca.js?v=20261216a" defer></script>
+  <script src="../assets/js/ca.js?v=20261218a" defer></script>
 </body>
 </html>

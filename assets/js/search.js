@@ -1,19 +1,22 @@
 /* ==========================================================================
    Site-wide search — a button in the header opens a palette that searches
-   every source page at once. The eight data files are fetched on the first
+   every source page at once. The eleven data files are fetched on the first
    open, not on page load, so the pages themselves stay as light as before.
    ========================================================================== */
 (function () {
   'use strict';
 
   var SOURCES = [
+    { key: 'th-editorials', label: 'TH Editorials' },
     { key: 'th-science', label: 'TH Science' },
     { key: 'th-explained', label: 'TH Explained' },
+    { key: 'ie-editorials', label: 'IE Editorials' },
     { key: 'ie-explained', label: 'IE Explained' },
     { key: 'ie-essentials', label: 'IE Essentials' },
     { key: 'pib-backgrounders', label: 'PIB Backgrounders' },
     { key: 'vajiram-ca', label: 'Vajiram CA' },
     { key: 'insights-ca', label: 'Insights CA' },
+    { key: 'drishti-ca', label: 'Drishti CA' },
     { key: 'key-words', label: 'Key Words' }
   ];
 
