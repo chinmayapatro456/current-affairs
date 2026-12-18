@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Drishti IAS’s daily current-affairs posts and editorial analysis, one row per piece, opening the source page.">
+  <meta name="description" content="Drishti IAS’s daily news analysis, one row per day from 1 June to 30 November 2026 — 1,190 topics folded into the day they appeared on, each row opening a Google search for that day.">
   <title>Drishti CA — Current Affairs</title>
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
-  <link rel="canonical" href="https://chinmayapatro456.github.io/current-affairs/th-science/">
+  <link rel="canonical" href="https://chinmayapatro456.github.io/current-affairs/drishti-ca/">
   <meta name="theme-color" content="#FAF8F5">
   <meta name="theme-color" content="#16130F" media="(prefers-color-scheme: dark)">
   <link rel="preload" href="../assets/fonts/newsreader-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="../assets/css/ca.css?v=20261218a">
   <link rel="stylesheet" href="../assets/css/print.css?v=20261215o" media="print">
 </head>
-<body class="page-ca" data-page="drishti-ca">
+<body class="page-ca" data-page="drishti-ca" data-link="google">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="site-nav">
@@ -170,21 +170,35 @@
       <div class="container">
         <p class="eyebrow">Compilation</p>
         <h1>Drishti CA</h1>
-        <p class="lead">Drishti IAS’s daily current-affairs posts and its editorial analysis, one row per piece, opening the source page.</p>
-        <div class="ca-meta"><span class="tag tag--accent">0 entries</span><span class="tag">Ready to fill</span><span class="tag">Source: Drishti IAS</span></div>
-        <div class="notice ca-note">This page is wired and waiting for its first rows. Add entries to <code>data/drishti-ca.js</code> and the list, the month filter and the site search pick them up with no other change.</div>
+        <p class="lead">Drishti IAS’s daily news analysis, one row per day from 1 June to 30 November 2026 — the 1,190 topics of the 183-day master workbook folded into the day they appeared on, each row opening a Google search for that day.</p>
+        <div class="ca-meta"><span class="tag tag--accent">155 entries</span><span class="tag">June 2026 – November 2026</span><span class="tag">1,190 topics</span><span class="tag">Source: Drishti IAS</span></div>
       </div>
     </section>
 
-    <div class="container">
-      <div class="ca-list" id="list">
-        <div class="ca-empty">
-          <h2 class="ca-empty-title">No entries yet</h2>
-          <p class="ca-empty-text">Drishti CA has no rows yet. The page, its data file and its place in the site search are already wired, so the first entry fills it.</p>
-          <p class="ca-empty-hint">Data file: <code>data/drishti-ca.js</code></p>
-        </div>
-      </div>
+  <div class="ca-filterbar">
+    <div class="container filterbar-row">
+      <label class="sr-only" for="q">Search this page</label>
+      <input class="input" type="search" id="q" placeholder="Search days and their topics" autocomplete="off">
+      <label class="sr-only" for="month">Filter by month</label>
+      <select class="select" id="month"><option value="">All months</option></select>
+      <label class="sr-only" for="subject">Filter by subject</label>
+      <select class="select" id="subject"><option value="">All subjects</option></select>
+      <span class="filterbar-spacer"></span>
+      <p class="filterbar-count" id="count">155 entries</p>
     </div>
+  </div>
+
+  <div class="container">
+    <div class="ca-list" id="list">
+      <noscript><p class="ca-summary" style="padding:1.5rem">This list is drawn with JavaScript.
+      The 155 entries live in <code>data/drishti-ca.js</code>.</p></noscript>
+    </div>
+    <div class="ca-more">
+      <p class="ca-more-hint" id="more-hint"></p>
+      <button type="button" class="btn btn-secondary ca-more-btn" id="more" hidden></button>
+    </div>
+  </div>
+
   </main>
 
   <footer class="site-footer site-footer--band">
@@ -222,7 +236,7 @@
   <script src="../assets/js/nav.js?v=20261218a" defer></script>
   <script src="../assets/js/search.js?v=20261215p" defer></script>
   <script src="../assets/js/motion.js?v=20261215o" defer></script>
-  <script src="../data/drishti-ca.js?v=20261215o" defer></script>
+  <script src="../data/drishti-ca.js?v=20261219a" defer></script>
   <script src="../assets/js/ca.js?v=20261218a" defer></script>
 </body>
 </html>

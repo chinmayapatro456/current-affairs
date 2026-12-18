@@ -4,11 +4,11 @@ Monthly current-affairs compilations for UPSC Civil Services preparation, publis
 
 **Live site:** <https://chinmayapatro456.github.io/current-affairs/>
 
-This is the current-affairs companion to my main study desk at <https://chinmayapatro456.github.io/ias/>. The desk covers the exam itself — syllabus, Mains and Optional PYQs, Prelims and CSAT practice, the atlas and the policy blog. This repository holds the daily reading: eight pages, one per source I actually read.
+This is the current-affairs companion to my main study desk at <https://chinmayapatro456.github.io/ias/>. The desk covers the exam itself — syllabus, Mains and Optional PYQs, Prelims and CSAT practice, the atlas and the policy blog. This repository holds the daily reading: eleven pages, one per source I actually read.
 
 ## What is live
 
-**5,958 entries**, January–December 2026, across all eight pages.
+**6,113 entries**, January–December 2026, across the nine pages that carry material.
 
 | Page | Entries | Period | Source |
 | --- | --- | --- | --- |
@@ -19,9 +19,10 @@ This is the current-affairs companion to my main study desk at <https://chinmaya
 | **PIB Backgrounders** | 300 | June–November 2026 | Press Information Bureau |
 | **Vajiram CA** | 183 | June–November 2026 | Vajiram & Ravi |
 | **Insights CA** | 443 | June–November 2026 | INSIGHTS IAS |
+| **Drishti CA** | 155 | June–November 2026 | Drishti IAS |
 | **Key Words List** | 4,637 | May–October 2026 | Consolidated topic index |
 
-Every page now carries material. IE Essentials was the last one blank; it is filled from the UPSC Essentials master index, one row per piece, May–November 2026.
+Nine of the eleven pages carry material; TH Editorials and IE Editorials are wired and still empty. Drishti CA was the last one blank — its 183-day master workbook is now folded into one row per day, June–November 2026.
 
 ## What each page holds
 
@@ -32,6 +33,7 @@ Every page now carries material. IE Essentials was the last one blank; it is fil
 - **PIB Backgrounders** — Press Information Bureau Backgrounders, one row each, filterable by content type (backgrounder note, factsheet, feature, FAQ).
 - **Vajiram CA** — Vajiram & Ravi's daily Mains current-affairs pages, one row per day, opening the source page for that date.
 - **Insights CA** — Both INSIGHTS IAS feeds in one list: the daily current-affairs page and the day's editorials. The two arrived as separate workbooks and are merged here, de-duplicated by URL, with a filter to read one kind or the other.
+- **Drishti CA** — Drishti IAS's daily news analysis, one row per day from 1 June to 30 November 2026, with that day's topics listed in the summary and a Google search for the day behind each row.
 - **Key Words List** — Every current-affairs topic of May–October 2026 as one A–Z index: 4,637 topics across eleven subjects, each opening a Google search for the term. **Species** is one of those subjects — 239 plants and animals lifted out of Environment & Ecology into a subject of their own, so the flora and fauna can be filtered in one move. Grouped by subject, searchable, and dense enough to scan a hundred at a time.
 
 Every entry names its source and links to it. Nothing here replaces the original.
@@ -147,11 +149,17 @@ The daily current-affairs page and the daily editorials came as two workbooks. M
 
 INSIGHTS IAS lists carry no headline, only a link, so the titles on that page are built from the article address (`the-pm-svanidhi-completes-six-years` becomes "The PM Svanidhi Completes Six Years"). They are a reading aid, not the published headline; the link opens the original.
 
+### A note on the Drishti page
+
+Drishti IAS's daily news analysis arrived as a 183-day master workbook rather than as dated pages: 1,190 topics, each with a category, a GS paper and a prelims-and-mains focus, spread across 1 June–30 November 2026. The page keeps the workbook's grain of a day and folds the topics into it, so a row is one day's analysis with its topic list in the summary — **155 rows**, because 28 of the 183 days carried no topic in the workbook, 26 of them Sundays (Drishti publishes no analysis that day) plus one Saturday and one Friday. Each row's tag counts its topics, and the month filter does the narrowing; with a single subject value the subject filter drops out on its own.
+
+Drishti publishes no stable per-article address, so every row opens a Google search for that day's analysis on Drishti IAS — `data-link="google"` on the body, the same mechanism the Key Words page uses. No URL pattern was invented, and the page's canonical link, which pointed at `th-science/` while the page was empty, now points at itself.
+
 ## Repository layout
 
 ```
 current-affairs/
-├── index.html                  landing — latest across sources, then the eight pages
+├── index.html                  landing — latest across sources, then the eleven pages
 ├── th-science/index.html
 ├── th-explained/index.html
 ├── ie-explained/index.html
