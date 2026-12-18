@@ -8,7 +8,7 @@ This is the current-affairs companion to my main study desk at <https://chinmaya
 
 ## What is live
 
-**6,299 entries**, January–December 2026, across nine pages.
+**6,828 entries**, January–December 2026, across nine pages.
 
 | Page | Entries | Period | Source |
 | --- | --- | --- | --- |
@@ -17,7 +17,7 @@ This is the current-affairs companion to my main study desk at <https://chinmaya
 | **IE Explained** | 102 | May–November 2026 | The Indian Express |
 | **IE Essentials** | 92 | May–November 2026, 53 month-only | The Indian Express |
 | **PIB Backgrounders** | 300 | June–November 2026 | Press Information Bureau |
-| **Vajiram CA** | 183 | June–November 2026 | Vajiram & Ravi |
+| **Vajiram CA** | 712 | June–November 2026 | Vajiram & Ravi |
 | **Insights CA** | 443 | June–November 2026 | INSIGHTS IAS |
 | **Drishti CA** | 341 | June–December 2026 | Drishti IAS |
 | **Key Words List** | 4,637 | May–October 2026 | Consolidated topic index |
@@ -31,7 +31,7 @@ All nine pages carry material. Drishti CA carries two Drishti feeds in one list:
 - **IE Explained** — The Indian Express Explained section, date-wise, with each piece's core takeaways kept and approximate dates marked.
 - **IE Essentials** — The Indian Express UPSC Essentials issue, May–November 2026: 92 pieces across Cover Stories, Express Edge columns, UPSC Focus sections (Ethics Simplified case studies, Prelims tidbits, Practice Quizzes, Expert Talks) and the third-anniversary specials, filterable by month and subject.
 - **PIB Backgrounders** — Press Information Bureau Backgrounders, one row each, filterable by content type (backgrounder note, factsheet, feature, FAQ).
-- **Vajiram CA** — Vajiram & Ravi's daily Mains current-affairs pages, one row per day, opening the source page for that date.
+- **Vajiram CA** — Three Vajiram & Ravi feeds in one list, June–November 2026: the daily Mains page (one row per day), the Prelims Pointers with that day's topic headings in the summary, and the day's editorial analysis, one row per headline. A **Mains / Prelims / Editorials** filter separates the three.
 - **Insights CA** — Both INSIGHTS IAS feeds in one list: the daily current-affairs page and the day's editorials. The two arrived as separate workbooks and are merged here, de-duplicated by URL, with a filter to read one kind or the other.
 - **Drishti CA** — Two Drishti feeds in one list, 1 June to 18 December 2026: the daily news analysis, one row per day with that day's topics in the summary, and the day's editorials, one row per headline. A **News analysis / Editorials** filter separates the two, and every row opens Drishti's own page for its date.
 - **Key Words List** — Every current-affairs topic of May–October 2026 as one A–Z index: 4,637 topics across eleven subjects, each opening a Google search for the term. **Species** is one of those subjects — 239 plants and animals lifted out of Environment & Ecology into a subject of their own, so the flora and fauna can be filtered in one move. Grouped by subject, searchable, and dense enough to scan a hundred at a time.
@@ -156,6 +156,17 @@ Drishti IAS's daily news analysis arrived as a 183-day master workbook rather th
 On 19 December 2026 two things were added. The news-analysis list now runs to 18 December: 16 more day pages read off Drishti's own site, 115 topics, and only on the days Drishti actually published — 6 and 13 December are Sundays and carry nothing. And the day's editorials now sit in the same list, one row per headline: **170 editorial rows** across the same 1 June–18 December span. Thirty-one days in that span carry no editorial, so they carry no editorial row rather than an empty one — 28 Sundays plus Saturday 15 August, Friday 2 October and Wednesday 11 November. The **News analysis / Editorials** select switches between the two feeds, the month filter narrows either one, and the search box reads headlines as well as topic lists.
 
 Every row links straight to Drishti's own page for its date — `https://www.drishtiias.com/current-affairs-news-analysis-editorials/news-analysis/<d>-<m>-<yyyy>` for the analysis, `.../news-editorials/<d>-<m>-<yyyy>` for the editorials. The day-month-year order is not cosmetic: the editorial link list this page was built from wrote the date the other way round (`.../news-editorials/2026-12-04`), and every one of those 201 addresses returns nothing, so all of them were converted to `04-12-2026` before they went in. Drishti files a day's articles under that one date page rather than giving each topic its own stable address, so a row's title opens the day the topic or editorial appeared on.
+
+### A note on the Vajiram page
+
+The page began as an index of one Vajiram feed — the daily Mains current-affairs page, 183 rows, one per day, June–November 2026. It now carries all three daily feeds in the same list: **183 Mains rows**, **179 Prelims rows** and **350 editorial rows**, 712 in all.
+
+- **Prelims** — `.../current-affairs/upsc-prelims-current-affairs/<yyyy>/<mm>/<dd>/`. Vajiram calls these Prelims Pointers and lists several topics a day, so the row keeps the day and puts the topic headings in the summary, 1,720 of them across the six months.
+- **Editorials** — `.../current-affairs/daily-editorial-analysis-<d>-<month>-<yyyy>/`, where the day carries no leading zero (`daily-editorial-analysis-7-june-2026`) and the month is spelled out. Vajiram runs two or three editorial analyses most days, so each headline is its own row rather than a crowded single row.
+
+Neither feed publishes on every date, so the rows were verified day by day instead of assumed: the Prelims feed is missing on 4 days of the 183 (15 August, 2 October, 8 and 9 November) and the editorial feed on 29. Those days simply carry no row for the feed that skipped them — 15 August, for instance, carries only the Mains row.
+
+The **Mains / Prelims / Editorials** select switches between the feeds, the month filter narrows any of them, and the search box reads topic lists and headlines as well as titles.
 
 ## Repository layout
 
