@@ -4,11 +4,11 @@ Monthly current-affairs compilations for UPSC Civil Services preparation, publis
 
 **Live site:** <https://chinmayapatro456.github.io/current-affairs/>
 
-This is the current-affairs companion to my main study desk at <https://chinmayapatro456.github.io/ias/>. The desk covers the exam itself — syllabus, Mains and Optional PYQs, Prelims and CSAT practice, the atlas and the policy blog. This repository holds the daily reading: eleven pages, one per source I actually read.
+This is the current-affairs companion to my main study desk at <https://chinmayapatro456.github.io/ias/>. The desk covers the exam itself — syllabus, Mains and Optional PYQs, Prelims and CSAT practice, the atlas and the policy blog. This repository holds the daily reading: nine pages, one per source I actually read.
 
 ## What is live
 
-**6,299 entries**, January–December 2026, across the nine pages that carry material.
+**6,299 entries**, January–December 2026, across nine pages.
 
 | Page | Entries | Period | Source |
 | --- | --- | --- | --- |
@@ -22,7 +22,7 @@ This is the current-affairs companion to my main study desk at <https://chinmaya
 | **Drishti CA** | 341 | June–December 2026 | Drishti IAS |
 | **Key Words List** | 4,637 | May–October 2026 | Consolidated topic index |
 
-Nine of the eleven pages carry material; TH Editorials and IE Editorials are wired and still empty. Drishti CA carries two Drishti feeds in one list: the daily news analysis, a row per day, and the day’s editorials, a row per headline, June–December 2026.
+All nine pages carry material. Drishti CA carries two Drishti feeds in one list: the daily news analysis, a row per day, and the day’s editorials, a row per headline, June–December 2026.
 
 ## What each page holds
 
@@ -161,7 +161,7 @@ Every row links straight to Drishti's own page for its date — `https://www.dri
 
 ```
 current-affairs/
-├── index.html                  landing — latest across sources, then the eleven pages
+├── index.html                  landing — latest across sources, then the nine pages
 ├── th-science/index.html
 ├── th-explained/index.html
 ├── ie-explained/index.html
