@@ -8,7 +8,7 @@ This is the current-affairs companion to my main study desk at <https://chinmaya
 
 ## What is live
 
-**6,113 entries**, January–December 2026, across the nine pages that carry material.
+**6,299 entries**, January–December 2026, across the nine pages that carry material.
 
 | Page | Entries | Period | Source |
 | --- | --- | --- | --- |
@@ -19,10 +19,10 @@ This is the current-affairs companion to my main study desk at <https://chinmaya
 | **PIB Backgrounders** | 300 | June–November 2026 | Press Information Bureau |
 | **Vajiram CA** | 183 | June–November 2026 | Vajiram & Ravi |
 | **Insights CA** | 443 | June–November 2026 | INSIGHTS IAS |
-| **Drishti CA** | 155 | June–November 2026 | Drishti IAS |
+| **Drishti CA** | 341 | June–December 2026 | Drishti IAS |
 | **Key Words List** | 4,637 | May–October 2026 | Consolidated topic index |
 
-Nine of the eleven pages carry material; TH Editorials and IE Editorials are wired and still empty. Drishti CA was the last one blank — its 183-day master workbook is now folded into one row per day, June–November 2026.
+Nine of the eleven pages carry material; TH Editorials and IE Editorials are wired and still empty. Drishti CA carries two Drishti feeds in one list: the daily news analysis, a row per day, and the day’s editorials, a row per headline, June–December 2026.
 
 ## What each page holds
 
@@ -33,7 +33,7 @@ Nine of the eleven pages carry material; TH Editorials and IE Editorials are wir
 - **PIB Backgrounders** — Press Information Bureau Backgrounders, one row each, filterable by content type (backgrounder note, factsheet, feature, FAQ).
 - **Vajiram CA** — Vajiram & Ravi's daily Mains current-affairs pages, one row per day, opening the source page for that date.
 - **Insights CA** — Both INSIGHTS IAS feeds in one list: the daily current-affairs page and the day's editorials. The two arrived as separate workbooks and are merged here, de-duplicated by URL, with a filter to read one kind or the other.
-- **Drishti CA** — Drishti IAS's daily news analysis, one row per day from 1 June to 30 November 2026, with that day's topics listed in the summary and Drishti's own page for that day behind each row.
+- **Drishti CA** — Two Drishti feeds in one list, 1 June to 18 December 2026: the daily news analysis, one row per day with that day's topics in the summary, and the day's editorials, one row per headline. A **News analysis / Editorials** filter separates the two, and every row opens Drishti's own page for its date.
 - **Key Words List** — Every current-affairs topic of May–October 2026 as one A–Z index: 4,637 topics across eleven subjects, each opening a Google search for the term. **Species** is one of those subjects — 239 plants and animals lifted out of Environment & Ecology into a subject of their own, so the flora and fauna can be filtered in one move. Grouped by subject, searchable, and dense enough to scan a hundred at a time.
 
 Every entry names its source and links to it. Nothing here replaces the original.
@@ -151,9 +151,11 @@ INSIGHTS IAS lists carry no headline, only a link, so the titles on that page ar
 
 ### A note on the Drishti page
 
-Drishti IAS's daily news analysis arrived as a 183-day master workbook rather than as dated pages: 1,190 topics, each with a category, a GS paper and a prelims-and-mains focus, spread across 1 June–30 November 2026. The page keeps the workbook's grain of a day and folds the topics into it, so a row is one day's analysis with its topic list in the summary — **155 rows**, because 28 of the 183 days carried no topic in the workbook, 26 of them Sundays (Drishti publishes no analysis that day) plus one Saturday and one Friday. Each row's tag counts its topics, and the month filter does the narrowing; with a single subject value the subject filter drops out on its own.
+Drishti IAS's daily news analysis arrived as a 183-day master workbook rather than as dated pages: 1,190 topics, each with a category, a GS paper and a prelims-and-mains focus, spread across 1 June–30 November 2026. The page keeps the workbook's grain of a day and folds the topics into it, so a row is one day's analysis with its topic list in the summary — **155 rows**, because 28 of the 183 days carried no topic in the workbook, 26 of them Sundays (Drishti publishes no analysis that day) plus one Saturday and one Friday. Each row's tag counts its topics.
 
-Every row links straight to Drishti's own news-analysis page for its date — `https://www.drishtiias.com/current-affairs-news-analysis-editorials/news-analysis/<d>-<m>-<yyyy>`, the 155 addresses the workbook supplied, one per day and no two the same. Drishti files a day's articles under that one date page rather than giving each topic its own stable address, so the row's title opens the day the topic appeared on. The Google search the page used while it was empty is gone, and the canonical link, which pointed at `th-science/`, now points at the page itself.
+On 19 December 2026 two things were added. The news-analysis list now runs to 18 December: 16 more day pages read off Drishti's own site, 115 topics, and only on the days Drishti actually published — 6 and 13 December are Sundays and carry nothing. And the day's editorials now sit in the same list, one row per headline: **170 editorial rows** across the same 1 June–18 December span. Thirty-one days in that span carry no editorial, so they carry no editorial row rather than an empty one — 28 Sundays plus Saturday 15 August, Friday 2 October and Wednesday 11 November. The **News analysis / Editorials** select switches between the two feeds, the month filter narrows either one, and the search box reads headlines as well as topic lists.
+
+Every row links straight to Drishti's own page for its date — `https://www.drishtiias.com/current-affairs-news-analysis-editorials/news-analysis/<d>-<m>-<yyyy>` for the analysis, `.../news-editorials/<d>-<m>-<yyyy>` for the editorials. The day-month-year order is not cosmetic: the editorial link list this page was built from wrote the date the other way round (`.../news-editorials/2026-12-04`), and every one of those 201 addresses returns nothing, so all of them were converted to `04-12-2026` before they went in. Drishti files a day's articles under that one date page rather than giving each topic its own stable address, so a row's title opens the day the topic or editorial appeared on.
 
 ## Repository layout
 

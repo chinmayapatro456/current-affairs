@@ -91,15 +91,24 @@
     var q = document.getElementById('q');
     var monthSel = document.getElementById('month');
     var subjSel = document.getElementById('subject');
+    var kindSel = document.getElementById('kind');
     var countEl = document.getElementById('count');
     var moreBtn = document.getElementById('more');
     var moreHint = document.getElementById('more-hint');
     if (!list || !all.length) return;
 
-    var months = {}, subjects = {};
+    var months = {}, subjects = {}, kinds = {};
     all.forEach(function (r) {
       if (r.month) months[r.month] = (months[r.month] || 0) + 1;
       if (r.subject) subjects[r.subject] = (subjects[r.subject] || 0) + 1;
+      if (r.kind) kinds[r.kind] = (kinds[r.kind] || 0) + 1;
+    });
+
+    /* A page that carries more than one feed (news analysis and editorials)
+       can offer a second select, #kind, keyed on the entry's kind. */
+    var kindLabels = {};
+    all.forEach(function (r) {
+      if (r.kind && r.kindLabel) kindLabels[r.kind] = r.kindLabel;
     });
 
     function fill(sel, map, label, sortDesc) {
@@ -117,6 +126,20 @@
 
     if (monthSel) monthSel = fill(monthSel, months, 'month', true);
     if (subjSel) subjSel = fill(subjSel, subjects, 'subject', false);
+    if (kindSel) {
+      var kindKeys = Object.keys(kinds);
+      if (kindKeys.length < 2) {
+        kindSel.remove();
+        kindSel = null;
+      } else {
+        kindKeys.forEach(function (k) {
+          var o = document.createElement('option');
+          o.value = k;
+          o.textContent = (kindLabels[k] || k) + ' (' + kinds[k] + ')';
+          kindSel.appendChild(o);
+        });
+      }
+    }
 
     var showSubject = Object.keys(subjects).length > 1;
     var needle = '';
@@ -170,12 +193,14 @@
     function apply() {
       var m = monthSel ? monthSel.value : '';
       var s = subjSel ? subjSel.value : '';
+      var k = kindSel ? kindSel.value : '';
       filtered = all.filter(function (r) {
         if (m && r.month !== m) return false;
         if (s && r.subject !== s) return false;
+        if (k && r.kind !== k) return false;
         if (needle) {
           var hay = (r.title + ' ' + (r.summary || '') + ' ' + (r.subject || '') + ' ' +
-            (r.section || '')).toLowerCase();
+            (r.section || '') + ' ' + (r.kindLabel || '')).toLowerCase();
           if (hay.indexOf(needle) === -1) return false;
         }
         return true;
@@ -196,7 +221,7 @@
         }, 140);
       });
     }
-    [monthSel, subjSel].forEach(function (el) {
+    [monthSel, subjSel, kindSel].forEach(function (el) {
       if (el) el.addEventListener('change', apply);
     });
     if (moreBtn) {
